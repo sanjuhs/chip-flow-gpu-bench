@@ -1,0 +1,144 @@
+{
+  "name": "aes-1x",
+  "copies": 1,
+  "cycles": 10000,
+  "verilator": [
+    {
+      "threads": 1,
+      "build_s": 3.2118920700158924,
+      "median_sim_s": 0.001438,
+      "median_khz": 6954.102920723227,
+      "runs": [
+        {
+          "run": 1,
+          "sim_s": 0.001449,
+          "wall_s": 0.03626656509004533,
+          "khz": 6903.117,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 2,
+          "sim_s": 0.001269,
+          "wall_s": 0.03913857811130583,
+          "khz": 7880.953,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 3,
+          "sim_s": 0.001438,
+          "wall_s": 0.03744586114771664,
+          "khz": 6952.488,
+          "checksum": "88aaccee99bbddff"
+        }
+      ]
+    },
+    {
+      "threads": 4,
+      "build_s": 3.1671921492088586,
+      "median_sim_s": 0.003751,
+      "median_khz": 2665.955745134631,
+      "runs": [
+        {
+          "run": 1,
+          "sim_s": 0.004583,
+          "wall_s": 0.04624509788118303,
+          "khz": 2181.909,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 2,
+          "sim_s": 0.003751,
+          "wall_s": 0.03444464085623622,
+          "khz": 2665.996,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 3,
+          "sim_s": 0.003538,
+          "wall_s": 0.03761853417381644,
+          "khz": 2826.412,
+          "checksum": "88aaccee99bbddff"
+        }
+      ]
+    },
+    {
+      "threads": 8,
+      "build_s": 3.257518894970417,
+      "median_sim_s": 0.005486,
+      "median_khz": 1822.8217280349982,
+      "runs": [
+        {
+          "run": 1,
+          "sim_s": 0.00551,
+          "wall_s": 0.04750508302822709,
+          "khz": 1814.974,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 2,
+          "sim_s": 0.005143,
+          "wall_s": 0.0434088921174407,
+          "khz": 1944.281,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 3,
+          "sim_s": 0.005486,
+          "wall_s": 0.03985294816084206,
+          "khz": 1822.901,
+          "checksum": "88aaccee99bbddff"
+        }
+      ]
+    },
+    {
+      "threads": 16,
+      "build_s": 3.2928866730071604,
+      "median_sim_s": 0.004828,
+      "median_khz": 2071.251035625518,
+      "runs": [
+        {
+          "run": 1,
+          "sim_s": 0.005606,
+          "wall_s": 0.04034133907407522,
+          "khz": 1783.713,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 2,
+          "sim_s": 0.004828,
+          "wall_s": 0.04371986002661288,
+          "khz": 2071.218,
+          "checksum": "88aaccee99bbddff"
+        },
+        {
+          "run": 3,
+          "sim_s": 0.004329,
+          "wall_s": 0.04087725980207324,
+          "khz": 2310.018,
+          "checksum": "88aaccee99bbddff"
+        }
+      ]
+    }
+  ],
+  "jacquard": {
+    "cycles": 4096,
+    "vcd_prep_s": 0.0037566081155091524,
+    "yosys_aig_s": 2.8757444450166076,
+    "median_sim_s": 1.3968154189642519,
+    "median_khz": 2.9323845830948887,
+    "runs": [
+      {
+        "run": 1,
+        "wall_s": 1.6177542640361935
+      },
+      {
+        "run": 2,
+        "wall_s": 1.3968154189642519
+      },
+      {
+        "run": 3,
+        "wall_s": 1.3844068229664117
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "wide-mult-1.08m",
+    "input_stats": {
+      "maxvar": 1087600,
+      "inputs": 5120,
+      "latches": 0,
+      "outputs": 5120,
+      "and_nodes": 1082480
+    },
+    "cpu_median_s": 59.57293548085727,
+    "gpu_median_s": 4.74176560016349,
+    "speedup": 12.56345009521417,
+    "samples": [
+      {
+        "pair": 1,
+        "mode": "cpu",
+        "wall_s": 58.33098869305104,
+        "output_and_nodes": 982240
+      },
+      {
+        "pair": 1,
+        "mode": "gpu",
+        "wall_s": 4.74176560016349,
+        "output_and_nodes": 974600,
+        "culs_ops": {
+          "balance_total_s": 2.59,
+          "rewrite_total_s": 1.15
+        }
+      },
+      {
+        "pair": 2,
+        "mode": "gpu",
+        "wall_s": 4.663917610887438,
+        "output_and_nodes": 974600,
+        "culs_ops": {
+          "balance_total_s": 2.61,
+          "rewrite_total_s": 1.17
+        }
+      },
+      {
+        "pair": 2,
+        "mode": "cpu",
+        "wall_s": 61.85584297217429,
+        "output_and_nodes": 982240
+      },
+      {
+        "pair": 3,
+        "mode": "cpu",
+        "wall_s": 59.57293548085727,
+        "output_and_nodes": 982240
+      },
+      {
+        "pair": 3,
+        "mode": "gpu",
+        "wall_s": 4.803779950831085,
+        "output_and_nodes": 974600,
+        "culs_ops": {
+          "balance_total_s": 2.59,
+          "rewrite_total_s": 1.15
+        }
+      }
+    ]
+  },
+  {
+    "name": "wide-mult-5.01m",
+    "input_stats": {
+      "maxvar": 5030150,
+      "inputs": 23680,
+      "latches": 0,
+      "outputs": 23680,
+      "and_nodes": 5006470
+    },
+    "cpu_median_s": 299.2731310580857,
+    "gpu_median_s": 12.644255778985098,
+    "speedup": 23.6687027128541,
+    "samples": [
+      {
+        "pair": 1,
+        "mode": "cpu",
+        "wall_s": 299.2731310580857,
+        "output_and_nodes": 4542860
+      },
+      {
+        "pair": 1,
+        "mode": "gpu",
+        "wall_s": 12.691609997069463,
+        "output_and_nodes": 4508218,
+        "culs_ops": {
+          "balance_total_s": 7.94,
+          "rewrite_total_s": 3.29
+        }
+      },
+      {
+        "pair": 2,
+        "mode": "gpu",
+        "wall_s": 12.458495778031647,
+        "output_and_nodes": 4508218,
+        "culs_ops": {
+          "balance_total_s": 7.94,
+          "rewrite_total_s": 3.32
+        }
+      },
+      {
+        "pair": 2,
+        "mode": "cpu",
+        "wall_s": 301.8957889189478,
+        "output_and_nodes": 4542860
+      },
+      {
+        "pair": 3,
+        "mode": "cpu",
+        "wall_s": 298.5245233778842,
+        "output_and_nodes": 4542860
+      },
+      {
+        "pair": 3,
+        "mode": "gpu",
+        "wall_s": 12.644255778985098,
+        "output_and_nodes": 4508218,
+        "culs_ops": {
+          "balance_total_s": 7.96,
+          "rewrite_total_s": 3.27
+        }
+      }
+    ]
+  }
+]

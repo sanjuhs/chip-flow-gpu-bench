@@ -1,0 +1,55 @@
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /Users/sanju/Desktop/coding/llm-hardware/chip-design/chip-flow-gpu-bench/design/runs/initial/tmp/cb2c9fa40ec54b68986d4c8718420fdc.lib ",
+   "modules": {
+      "\\rom": {
+         "num_wires":         25,
+         "num_wire_bits":     42,
+         "num_pub_wires":     3,
+         "num_pub_wire_bits": 13,
+         "num_ports":         3,
+         "num_port_bits":     13,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         37,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 2,
+            "$_AND_": 1,
+            "$_DFF_P_": 8,
+            "$_MUX_": 19,
+            "$_NOR_": 1,
+            "$_NOT_": 2,
+            "$_ORNOT_": 1,
+            "$_XNOR_": 2,
+            "$_XOR_": 1
+         }
+      }
+   },
+      "design": {
+         "num_wires":         25,
+         "num_wire_bits":     42,
+         "num_pub_wires":     3,
+         "num_pub_wire_bits": 13,
+         "num_ports":         3,
+         "num_port_bits":     13,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         37,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 2,
+            "$_AND_": 1,
+            "$_DFF_P_": 8,
+            "$_MUX_": 19,
+            "$_NOR_": 1,
+            "$_NOT_": 2,
+            "$_ORNOT_": 1,
+            "$_XNOR_": 2,
+            "$_XOR_": 1
+         }
+      }
+}
+

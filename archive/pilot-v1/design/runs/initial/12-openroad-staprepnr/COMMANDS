@@ -1,0 +1,3 @@
+sta -no_splash -exit /nix/store/crfccnxxmgrq61w0sdknr608h70pz0i8-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/openroad/sta/corner.tcl
+sta -no_splash -exit /nix/store/crfccnxxmgrq61w0sdknr608h70pz0i8-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/openroad/sta/corner.tcl
+sta -no_splash -exit /nix/store/crfccnxxmgrq61w0sdknr608h70pz0i8-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/openroad/sta/corner.tcl

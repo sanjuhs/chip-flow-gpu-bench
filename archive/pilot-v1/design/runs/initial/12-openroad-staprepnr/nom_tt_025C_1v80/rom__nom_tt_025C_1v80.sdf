@@ -1,0 +1,523 @@
+(DELAYFILE
+ (SDFVERSION "3.0")
+ (DESIGN "rom")
+ (DATE "Mon Dec  7 17:34:07 2026")
+ (VENDOR "Parallax")
+ (PROGRAM "STA")
+ (VERSION "2.7.0")
+ (DIVIDER .)
+ (VOLTAGE 1.800::1.800)
+ (PROCESS "1.000::1.000")
+ (TEMPERATURE 25.000::25.000)
+ (TIMESCALE 1ns)
+ (CELL
+  (CELLTYPE "rom")
+  (INSTANCE)
+  (DELAY
+   (ABSOLUTE
+    (INTERCONNECT clk _50_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT clk _51_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT clk _52_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT clk _53_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT clk _54_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT clk _55_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT clk _56_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT clk _57_.CLK (0.050:0.050:0.050) (0.022:0.022:0.022))
+    (INTERCONNECT addr[3] _25_.A (0.071:0.071:0.071) (0.032:0.032:0.032))
+    (INTERCONNECT addr[3] _30_.B1 (0.071:0.071:0.071) (0.032:0.032:0.032))
+    (INTERCONNECT addr[3] _41_.B1 (0.071:0.071:0.071) (0.032:0.032:0.032))
+    (INTERCONNECT addr[3] _42_.A2 (0.071:0.071:0.071) (0.032:0.032:0.032))
+    (INTERCONNECT addr[3] _48_.B1_N (0.071:0.071:0.071) (0.032:0.032:0.032))
+    (INTERCONNECT addr[3] _49_.A1_N (0.071:0.071:0.071) (0.032:0.032:0.032))
+    (INTERCONNECT addr[2] _27_.S (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _28_.A_N (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _29_.A (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _33_.A_N (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _34_.A1 (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _35_.A2 (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _37_.A (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _38_.A (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _40_.B1 (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _43_.C1 (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[2] _44_.A1 (0.100:0.100:0.100) (0.045:0.045:0.045))
+    (INTERCONNECT addr[1] _26_.A (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _27_.A1 (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _28_.B (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _30_.A1 (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _31_.A1 (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _35_.A1 (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _39_.A1 (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _42_.A1 (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _43_.B1 (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[1] _47_.A (0.135:0.135:0.135) (0.062:0.062:0.062))
+    (INTERCONNECT addr[0] _26_.B (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _29_.B (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _30_.A2 (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _33_.B (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _37_.B (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _38_.B (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _41_.A1 (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _43_.A1 (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT addr[0] _48_.A1 (0.130:0.130:0.130) (0.059:0.059:0.059))
+    (INTERCONNECT _25_.Y _36_.S (0.000:0.000:0.000))
+    (INTERCONNECT _25_.Y _39_.B1 (0.000:0.000:0.000))
+    (INTERCONNECT _25_.Y _43_.A2 (0.000:0.000:0.000))
+    (INTERCONNECT _26_.X _27_.A0 (0.000:0.000:0.000))
+    (INTERCONNECT _26_.X _34_.A2 (0.000:0.000:0.000))
+    (INTERCONNECT _26_.X _44_.A2 (0.000:0.000:0.000))
+    (INTERCONNECT _27_.X _52_.D (0.000:0.000:0.000))
+    (INTERCONNECT _28_.Y _31_.B1 (0.000:0.000:0.000))
+    (INTERCONNECT _28_.Y _41_.A2 (0.000:0.000:0.000))
+    (INTERCONNECT _28_.Y _48_.A2 (0.000:0.000:0.000))
+    (INTERCONNECT _29_.Y _31_.A2 (0.000:0.000:0.000))
+    (INTERCONNECT _29_.Y _35_.B1 (0.000:0.000:0.000))
+    (INTERCONNECT _29_.Y _39_.A2 (0.000:0.000:0.000))
+    (INTERCONNECT _29_.Y _45_.A (0.000:0.000:0.000))
+    (INTERCONNECT _30_.Y _32_.A (0.000:0.000:0.000))
+    (INTERCONNECT _30_.Y _40_.B2 (0.000:0.000:0.000))
+    (INTERCONNECT _31_.X _32_.B (0.000:0.000:0.000))
+    (INTERCONNECT _31_.X _49_.A2_N (0.000:0.000:0.000))
+    (INTERCONNECT _32_.Y _50_.D (0.000:0.000:0.000))
+    (INTERCONNECT _33_.Y _34_.B1_N (0.000:0.000:0.000))
+    (INTERCONNECT _33_.Y _42_.A3 (0.000:0.000:0.000))
+    (INTERCONNECT _34_.X _36_.A0 (0.000:0.000:0.000))
+    (INTERCONNECT _35_.Y _36_.A1 (0.000:0.000:0.000))
+    (INTERCONNECT _36_.X _51_.D (0.000:0.000:0.000))
+    (INTERCONNECT _37_.Y _40_.A1_N (0.000:0.000:0.000))
+    (INTERCONNECT _37_.Y _47_.B (0.000:0.000:0.000))
+    (INTERCONNECT _38_.X _45_.B (0.000:0.000:0.000))
+    (INTERCONNECT _39_.X _40_.A2_N (0.000:0.000:0.000))
+    (INTERCONNECT _39_.X _46_.A (0.000:0.000:0.000))
+    (INTERCONNECT _40_.X _53_.D (0.000:0.000:0.000))
+    (INTERCONNECT _41_.Y _42_.B1 (0.000:0.000:0.000))
+    (INTERCONNECT _42_.Y _54_.D (0.000:0.000:0.000))
+    (INTERCONNECT _43_.X _44_.B1_N (0.000:0.000:0.000))
+    (INTERCONNECT _44_.X _55_.D (0.000:0.000:0.000))
+    (INTERCONNECT _45_.Y _46_.B (0.000:0.000:0.000))
+    (INTERCONNECT _46_.Y _56_.D (0.000:0.000:0.000))
+    (INTERCONNECT _47_.Y _49_.B1 (0.000:0.000:0.000))
+    (INTERCONNECT _48_.Y _49_.B2 (0.000:0.000:0.000))
+    (INTERCONNECT _49_.X _57_.D (0.000:0.000:0.000))
+    (INTERCONNECT _50_.Q data[0] (0.000:0.000:0.000))
+    (INTERCONNECT _51_.Q data[1] (0.000:0.000:0.000))
+    (INTERCONNECT _52_.Q data[2] (0.000:0.000:0.000))
+    (INTERCONNECT _53_.Q data[3] (0.000:0.000:0.000))
+    (INTERCONNECT _54_.Q data[4] (0.000:0.000:0.000))
+    (INTERCONNECT _55_.Q data[5] (0.000:0.000:0.000))
+    (INTERCONNECT _56_.Q data[6] (0.000:0.000:0.000))
+    (INTERCONNECT _57_.Q data[7] (0.000:0.000:0.000))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__inv_2")
+  (INSTANCE _25_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A Y (0.059:0.059:0.059) (0.050:0.050:0.050))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__xor2_2")
+  (INSTANCE _26_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A X (0.181:0.181:0.181) (0.103:0.103:0.103))
+    (IOPATH A X (0.168:0.168:0.168) (0.188:0.188:0.188))
+    (IOPATH B X (0.153:0.153:0.153) (0.097:0.097:0.097))
+    (IOPATH B X (0.171:0.171:0.171) (0.159:0.159:0.159))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__mux2_1")
+  (INSTANCE _27_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A0 X (0.128:0.132:0.135) (0.264:0.270:0.275))
+    (IOPATH A1 X (0.153:0.153:0.153) (0.291:0.291:0.291))
+    (IOPATH S X (0.189:0.189:0.189) (0.323:0.323:0.323))
+    (IOPATH S X (0.143:0.143:0.143) (0.300:0.300:0.300))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__nand2b_2")
+  (INSTANCE _28_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A_N Y (0.174:0.174:0.174) (0.208:0.208:0.208))
+    (IOPATH B Y (0.111:0.111:0.111) (0.109:0.109:0.109))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__nand2_2")
+  (INSTANCE _29_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A Y (0.096:0.096:0.096) (0.097:0.097:0.097))
+    (IOPATH B Y (0.114:0.114:0.114) (0.109:0.109:0.109))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a21oi_2")
+  (INSTANCE _30_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 Y (0.190:0.190:0.190) (0.102:0.102:0.102))
+    (IOPATH A2 Y (0.200:0.200:0.200) (0.103:0.103:0.103))
+    (IOPATH B1 Y (0.156:0.156:0.156) (0.059:0.059:0.059))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__o21a_2")
+  (INSTANCE _31_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 X (0.192:0.192:0.192) (0.242:0.242:0.242))
+    (IOPATH A2 X (0.146:0.147:0.148) (0.223:0.223:0.223))
+    (IOPATH B1 X (0.158:0.159:0.160) (0.143:0.143:0.144))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__xnor2_2")
+  (INSTANCE _32_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A Y (0.121:0.121:0.121) (0.119:0.126:0.132))
+    (IOPATH A Y (0.124:0.130:0.136) (0.078:0.078:0.078))
+    (IOPATH B Y (0.094:0.094:0.095) (0.115:0.116:0.118))
+    (IOPATH B Y (0.097:0.098:0.100) (0.051:0.051:0.051))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__nand2b_2")
+  (INSTANCE _33_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A_N Y (0.149:0.149:0.149) (0.184:0.184:0.184))
+    (IOPATH B Y (0.086:0.086:0.086) (0.082:0.082:0.082))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a21bo_2")
+  (INSTANCE _34_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 X (0.138:0.138:0.138) (0.186:0.186:0.186))
+    (IOPATH A2 X (0.129:0.132:0.136) (0.196:0.203:0.209))
+    (IOPATH B1_N X (0.176:0.176:0.176) (0.205:0.206:0.207))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__o21ai_2")
+  (INSTANCE _35_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 Y (0.129:0.129:0.129) (0.077:0.077:0.077))
+    (IOPATH A2 Y (0.099:0.099:0.099) (0.057:0.057:0.057))
+    (IOPATH B1 Y (0.057:0.057:0.057) (0.051:0.052:0.053))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__mux2_1")
+  (INSTANCE _36_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A0 X (0.099:0.099:0.099) (0.261:0.262:0.262))
+    (IOPATH A1 X (0.107:0.113:0.119) (0.273:0.275:0.276))
+    (IOPATH S X (0.176:0.176:0.176) (0.299:0.299:0.299))
+    (IOPATH S X (0.115:0.115:0.115) (0.290:0.290:0.290))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__nor2_2")
+  (INSTANCE _37_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A Y (0.126:0.126:0.126) (0.064:0.064:0.064))
+    (IOPATH B Y (0.111:0.111:0.111) (0.058:0.058:0.058))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__or2_2")
+  (INSTANCE _38_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A X (0.139:0.139:0.139) (0.302:0.302:0.302))
+    (IOPATH B X (0.148:0.148:0.148) (0.289:0.289:0.289))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a21o_2")
+  (INSTANCE _39_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 X (0.182:0.182:0.182) (0.222:0.222:0.222))
+    (IOPATH A2 X (0.154:0.156:0.157) (0.240:0.240:0.240))
+    (IOPATH B1 X (0.109:0.109:0.109) (0.202:0.202:0.202))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a2bb2o_2")
+  (INSTANCE _40_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1_N X (0.224:0.225:0.226) (0.270:0.270:0.270))
+    (IOPATH A2_N X (0.210:0.211:0.211) (0.253:0.254:0.254))
+    (IOPATH B1 X (0.167:0.167:0.167) (0.251:0.251:0.251))
+    (IOPATH B2 X (0.171:0.172:0.173) (0.221:0.227:0.233))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a21oi_2")
+  (INSTANCE _41_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 Y (0.136:0.136:0.136) (0.077:0.077:0.077))
+    (IOPATH A2 Y (0.147:0.148:0.148) (0.061:0.061:0.062))
+    (IOPATH B1 Y (0.107:0.107:0.107) (0.042:0.042:0.042))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a31oi_2")
+  (INSTANCE _42_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 Y (0.122:0.122:0.122) (0.099:0.099:0.099))
+    (IOPATH A2 Y (0.137:0.137:0.137) (0.083:0.083:0.083))
+    (IOPATH A3 Y (0.157:0.157:0.157) (0.075:0.076:0.077))
+    (IOPATH B1 Y (0.114:0.117:0.121) (0.036:0.037:0.038))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a211o_2")
+  (INSTANCE _43_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 X (0.149:0.149:0.149) (0.290:0.290:0.290))
+    (IOPATH A2 X (0.108:0.108:0.108) (0.307:0.307:0.307))
+    (IOPATH B1 X (0.127:0.127:0.127) (0.301:0.301:0.301))
+    (IOPATH C1 X (0.111:0.111:0.111) (0.254:0.254:0.254))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a21bo_2")
+  (INSTANCE _44_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 X (0.138:0.138:0.138) (0.187:0.187:0.187))
+    (IOPATH A2 X (0.130:0.133:0.136) (0.197:0.204:0.210))
+    (IOPATH B1_N X (0.171:0.171:0.172) (0.196:0.197:0.197))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__nand2_2")
+  (INSTANCE _45_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A Y (0.081:0.081:0.081) (0.064:0.065:0.066))
+    (IOPATH B Y (0.083:0.083:0.084) (0.057:0.057:0.057))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__xnor2_2")
+  (INSTANCE _46_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A Y (0.098:0.099:0.100) (0.121:0.121:0.122))
+    (IOPATH A Y (0.126:0.126:0.127) (0.059:0.060:0.060))
+    (IOPATH B Y (0.092:0.093:0.094) (0.114:0.116:0.118))
+    (IOPATH B Y (0.097:0.098:0.099) (0.049:0.050:0.050))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__nand2_2")
+  (INSTANCE _47_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A Y (0.059:0.059:0.059) (0.050:0.050:0.050))
+    (IOPATH B Y (0.053:0.053:0.054) (0.050:0.050:0.050))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a21boi_2")
+  (INSTANCE _48_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1 Y (0.113:0.113:0.113) (0.065:0.065:0.065))
+    (IOPATH A2 Y (0.126:0.126:0.127) (0.053:0.053:0.054))
+    (IOPATH B1_N Y (0.150:0.150:0.150) (0.142:0.142:0.142))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__a2bb2o_2")
+  (INSTANCE _49_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH A1_N X (0.225:0.225:0.225) (0.272:0.272:0.272))
+    (IOPATH A2_N X (0.208:0.209:0.211) (0.254:0.254:0.254))
+    (IOPATH B1 X (0.131:0.131:0.131) (0.235:0.239:0.243))
+    (IOPATH B2 X (0.136:0.138:0.140) (0.214:0.218:0.222))
+   )
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _50_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.014:-0.020:-0.026))
+    (HOLD (negedge D) (posedge CLK) (-0.014:-0.018:-0.022))
+    (SETUP (posedge D) (posedge CLK) (0.040:0.046:0.053))
+    (SETUP (negedge D) (posedge CLK) (0.080:0.084:0.088))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _51_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.015:-0.015:-0.016))
+    (HOLD (negedge D) (posedge CLK) (-0.024:-0.025:-0.025))
+    (SETUP (posedge D) (posedge CLK) (0.041:0.041:0.041))
+    (SETUP (negedge D) (posedge CLK) (0.090:0.090:0.090))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _52_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.015:-0.016:-0.016))
+    (HOLD (negedge D) (posedge CLK) (-0.024:-0.025:-0.025))
+    (SETUP (posedge D) (posedge CLK) (0.041:0.041:0.042))
+    (SETUP (negedge D) (posedge CLK) (0.090:0.090:0.091))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _53_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.014:-0.014:-0.015))
+    (HOLD (negedge D) (posedge CLK) (-0.019:-0.020:-0.020))
+    (SETUP (posedge D) (posedge CLK) (0.039:0.040:0.040))
+    (SETUP (negedge D) (posedge CLK) (0.085:0.085:0.086))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _54_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.021:-0.025:-0.029))
+    (HOLD (negedge D) (posedge CLK) (-0.017:-0.025:-0.032))
+    (SETUP (posedge D) (posedge CLK) (0.047:0.052:0.057))
+    (SETUP (negedge D) (posedge CLK) (0.083:0.090:0.098))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _55_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.013:-0.014:-0.014))
+    (HOLD (negedge D) (posedge CLK) (-0.016:-0.017:-0.017))
+    (SETUP (posedge D) (posedge CLK) (0.039:0.039:0.039))
+    (SETUP (negedge D) (posedge CLK) (0.082:0.082:0.083))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _56_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.014:-0.020:-0.026))
+    (HOLD (negedge D) (posedge CLK) (-0.014:-0.017:-0.020))
+    (SETUP (posedge D) (posedge CLK) (0.040:0.046:0.053))
+    (SETUP (negedge D) (posedge CLK) (0.079:0.082:0.086))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+ (CELL
+  (CELLTYPE "sky130_fd_sc_hd__dfxtp_2")
+  (INSTANCE _57_)
+  (DELAY
+   (ABSOLUTE
+    (IOPATH CLK Q (0.451:0.451:0.451) (0.405:0.405:0.405))
+   )
+  )
+  (TIMINGCHECK
+    (HOLD (posedge D) (posedge CLK) (-0.014:-0.014:-0.015))
+    (HOLD (negedge D) (posedge CLK) (-0.019:-0.020:-0.020))
+    (SETUP (posedge D) (posedge CLK) (0.039:0.040:0.040))
+    (SETUP (negedge D) (posedge CLK) (0.085:0.085:0.086))
+    (WIDTH (posedge CLK) (0.366:0.366:0.366))
+    (WIDTH (negedge CLK) (0.388:0.388:0.388))
+  )
+ )
+)

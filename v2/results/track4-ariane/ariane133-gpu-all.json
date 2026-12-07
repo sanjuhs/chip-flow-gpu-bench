@@ -1,0 +1,164 @@
+{
+  "design": "ariane133",
+  "platform": "nangate45",
+  "mode": "gpu",
+  "threads": 16,
+  "target": "all",
+  "wall_s": 2030.4246225261595,
+  "stages": {
+    "1_1_yosys_canonicalize": {
+      "s": 12.13,
+      "peak_kib": 1240420
+    },
+    "1_2_yosys": {
+      "s": 269.86,
+      "peak_kib": 752920
+    },
+    "1_synth": {
+      "s": 3.51,
+      "peak_kib": 540948
+    },
+    "2_1_floorplan": {
+      "s": 187.29,
+      "peak_kib": 844696
+    },
+    "2_2_floorplan_macro": {
+      "s": 12.74,
+      "peak_kib": 329632
+    },
+    "2_3_floorplan_tapcell": {
+      "s": 0.67,
+      "peak_kib": 307972
+    },
+    "2_4_floorplan_pdn": {
+      "s": 3.08,
+      "peak_kib": 647428
+    },
+    "3_1_place_gp_skip_io": {
+      "s": 5.29,
+      "peak_kib": 856448
+    },
+    "3_2_place_iop": {
+      "s": 0.74,
+      "peak_kib": 339644
+    },
+    "3_3_place_gp": {
+      "s": 237.21,
+      "peak_kib": 2529028
+    },
+    "3_4_place_resized": {
+      "s": 59.96,
+      "peak_kib": 1120816
+    },
+    "3_5_place_dp": {
+      "s": 93.71,
+      "peak_kib": 1279956
+    },
+    "4_1_cts": {
+      "s": 283.33,
+      "peak_kib": 1534004
+    },
+    "5_1_grt": {
+      "s": 480.33,
+      "peak_kib": 3093716
+    },
+    "5_2_route": {
+      "s": 628.77,
+      "peak_kib": 7372784
+    },
+    "5_3_fillcell": {
+      "s": 4.05,
+      "peak_kib": 1160484
+    },
+    "6_1_fill": {
+      "s": 1.24,
+      "peak_kib": 652448
+    },
+    "6_1_merge": {
+      "s": 10.34,
+      "peak_kib": 940728
+    },
+    "6_report": {
+      "s": 216.91,
+      "peak_kib": 5006180
+    },
+    "write_binary_libs": {
+      "s": 0.27,
+      "peak_kib": 93364
+    }
+  },
+  "finish": {
+    "finish__design_powergrid__voltage__worst__net:VDD__corner:default": 1.09327,
+    "finish__design_powergrid__voltage__average__net:VDD__corner:default": 1.09952,
+    "finish__design_powergrid__drop__average__net:VDD__corner:default": 0.000482794,
+    "finish__design_powergrid__drop__worst__net:VDD__corner:default": 0.00672833,
+    "finish__design_powergrid__voltage__worst__net:VSS__corner:default": 0.00360701,
+    "finish__design_powergrid__voltage__average__net:VSS__corner:default": 0.000467374,
+    "finish__design_powergrid__drop__average__net:VSS__corner:default": 0.000467374,
+    "finish__design_powergrid__drop__worst__net:VSS__corner:default": 0.00360701,
+    "finish__design__instance__count__class:macro": 132,
+    "finish__design__instance__area__class:macro": 416463,
+    "finish__design__instance__count__class:fill_cell": 295193,
+    "finish__design__instance__area__class:fill_cell": 823351,
+    "finish__design__instance__count__class:tap_cell": 10259,
+    "finish__design__instance__area__class:tap_cell": 2728.89,
+    "finish__design__instance__count__class:clock_buffer": 5507,
+    "finish__design__instance__area__class:clock_buffer": 6506.09,
+    "finish__design__instance__count__class:timing_repair_buffer": 12587,
+    "finish__design__instance__area__class:timing_repair_buffer": 16217,
+    "finish__design__instance__count__class:inverter": 6991,
+    "finish__design__instance__area__class:inverter": 3745.81,
+    "finish__design__instance__count__class:clock_inverter": 1434,
+    "finish__design__instance__area__class:clock_inverter": 1186.63,
+    "finish__design__instance__count__class:sequential_cell": 20640,
+    "finish__design__instance__area__class:sequential_cell": 109837,
+    "finish__design__instance__count__class:multi_input_combinational_cell": 113427,
+    "finish__design__instance__area__class:multi_input_combinational_cell": 170385,
+    "finish__design__instance__count": 466170,
+    "finish__design__instance__area": 727070,
+    "finish__timing__setup__tns": -508.134,
+    "finish__timing__hold__tns": 0,
+    "finish__timing__setup__ws": -0.362489,
+    "finish__timing__hold__ws": 0.0461514,
+    "finish__timing__fmax__clock:core_clock": 297399000.0,
+    "finish__timing__fmax__clock:vclk_core_clock": 626922000.0,
+    "finish__timing__fmax": 297399000.0,
+    "finish__clock__skew__setup": 0.141972,
+    "finish__clock__skew__hold": 0.141972,
+    "finish__timing__drv__max_slew_limit": 0.212688,
+    "finish__timing__drv__max_slew": 0,
+    "finish__timing__drv__max_cap_limit": -0.189666,
+    "finish__timing__drv__max_cap": 104,
+    "finish__timing__drv__max_fanout_limit": 0,
+    "finish__timing__drv__max_fanout": 0,
+    "finish__timing__drv__setup_violation_count": 2103,
+    "finish__timing__drv__hold_violation_count": 0,
+    "finish__power__internal__total": 0.186114,
+    "finish__power__switching__total": 0.0261438,
+    "finish__power__leakage__total": 0.0284953,
+    "finish__power__total": 0.240753,
+    "finish__design__io": 497,
+    "finish__design__nets": 186442,
+    "finish__design__die__area": 1602730.0,
+    "finish__design__core__area": 1575160.0,
+    "finish__design__instance__count__stdcell": 170845,
+    "finish__design__instance__area__stdcell": 310606,
+    "finish__design__instance__count__macros": 132,
+    "finish__design__instance__area__macros": 416463,
+    "finish__design__instance__count__padcells": 0,
+    "finish__design__instance__area__padcells": 0,
+    "finish__design__instance__count__cover": 0,
+    "finish__design__instance__area__cover": 0,
+    "finish__design__instance__utilization": 0.461584,
+    "finish__design__instance__utilization__stdcell": 0.268065,
+    "finish__design__rows": 3541,
+    "finish__design__rows:FreePDK45_38x28_10R_NP_162NW_34O": 3541,
+    "finish__design__sites": 4262997,
+    "finish__design__sites:FreePDK45_38x28_10R_NP_162NW_34O": 4262997,
+    "finish__flow__warnings__count": 2,
+    "finish__flow__errors__count": 0,
+    "finish__flow__warnings__count:STA-0450": 1,
+    "finish__flow__warnings__count:STA-2402": 1,
+    "finish__flow__warnings__type_count": 2
+  }
+}

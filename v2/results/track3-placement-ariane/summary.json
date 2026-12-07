@@ -1,0 +1,101 @@
+[
+  {
+    "name": "ariane133-pure-gp",
+    "cupti_kernel_launches": {
+      "cpu": 0,
+      "gpu": 15004
+    },
+    "records": [
+      {
+        "mode": "cpu",
+        "threads": 1,
+        "pair": 1,
+        "placement_s": 66.342706,
+        "wall_s": 70.72401223611087,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "cpu",
+        "threads": 1,
+        "pair": 2,
+        "placement_s": 64.031167,
+        "wall_s": 68.35141310887411,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "cpu",
+        "threads": 4,
+        "pair": 1,
+        "placement_s": 60.347357,
+        "wall_s": 64.94202586612664,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "cpu",
+        "threads": 4,
+        "pair": 2,
+        "placement_s": 60.162225,
+        "wall_s": 64.35369788203388,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "cpu",
+        "threads": 8,
+        "pair": 1,
+        "placement_s": 49.771545,
+        "wall_s": 54.53308395599015,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "cpu",
+        "threads": 8,
+        "pair": 2,
+        "placement_s": 49.731442,
+        "wall_s": 54.35733943688683,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "cpu",
+        "threads": 16,
+        "pair": 1,
+        "placement_s": 41.44052,
+        "wall_s": 45.77398380218074,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "cpu",
+        "threads": 16,
+        "pair": 2,
+        "placement_s": 41.724848,
+        "wall_s": 46.3009534960147,
+        "movable": 159034,
+        "hpwl_um": 4522397.8
+      },
+      {
+        "mode": "gpu",
+        "threads": 4,
+        "pair": 1,
+        "placement_s": 5.98201,
+        "wall_s": 10.924445177195594,
+        "movable": 159034,
+        "hpwl_um": 4522331.9
+      },
+      {
+        "mode": "gpu",
+        "threads": 4,
+        "pair": 2,
+        "placement_s": 5.260008,
+        "wall_s": 10.733143273973837,
+        "movable": 159034,
+        "hpwl_um": 4522337.1
+      }
+    ]
+  }
+]

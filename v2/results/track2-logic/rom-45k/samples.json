@@ -1,0 +1,79 @@
+{
+  "name": "rom-45k",
+  "input_stats": {
+    "maxvar": 48717,
+    "inputs": 12,
+    "latches": 0,
+    "outputs": 32,
+    "and_nodes": 48705
+  },
+  "input_sha256": "4d1abbdcf53976d61a384c31bf28b584fd399d74f86b8d3f15e9a0a0bd9cd374",
+  "cpu_median_s": 0.6341559360735118,
+  "gpu_median_s": 1.033689536852762,
+  "speedup": 0.613487815697839,
+  "samples": [
+    {
+      "pair": 1,
+      "mode": "cpu",
+      "wall_s": 0.6341559360735118,
+      "output_and_nodes": 27164,
+      "cec_s": 17.394108877982944,
+      "equivalent": true
+    },
+    {
+      "pair": 1,
+      "mode": "gpu",
+      "wall_s": 1.2089198587927967,
+      "output_and_nodes": 26044,
+      "cec_s": 20.05784964794293,
+      "equivalent": true,
+      "culs_ops": {
+        "balance_total_s": 0.11,
+        "rewrite_total_s": 0.17,
+        "refactor_calls": 2
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "gpu",
+      "wall_s": 1.033689536852762,
+      "output_and_nodes": 26046,
+      "cec_s": 20.702248237095773,
+      "equivalent": true,
+      "culs_ops": {
+        "balance_total_s": 0.11,
+        "rewrite_total_s": 0.15,
+        "refactor_calls": 2
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "cpu",
+      "wall_s": 0.6326067729387432,
+      "output_and_nodes": 27164,
+      "cec_s": 16.94458631100133,
+      "equivalent": true
+    },
+    {
+      "pair": 3,
+      "mode": "cpu",
+      "wall_s": 0.70851776516065,
+      "output_and_nodes": 27164,
+      "cec_s": 17.066235373029485,
+      "equivalent": true
+    },
+    {
+      "pair": 3,
+      "mode": "gpu",
+      "wall_s": 1.0050186198204756,
+      "output_and_nodes": 26044,
+      "cec_s": 22.209382649045438,
+      "equivalent": true,
+      "culs_ops": {
+        "balance_total_s": 0.11,
+        "rewrite_total_s": 0.15,
+        "refactor_calls": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+======== ABC command line "read_aiger /workspace/results/track2-logic/_inputs_wide/mult_40x_1.08m.aig; balance; rewrite; refactor; balance; rewrite; rewrite -z; balance; refactor -z; rewrite -z; balance; write_aiger /tmp/tmpkcwnp6u0/out.aig"

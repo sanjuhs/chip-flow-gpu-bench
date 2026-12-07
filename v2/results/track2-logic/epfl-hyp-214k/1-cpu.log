@@ -1,0 +1,1 @@
+======== ABC command line "read_aiger /workspace/tools/epfl/arithmetic/hyp.aig; balance; rewrite; refactor; balance; rewrite; rewrite -z; balance; refactor -z; rewrite -z; balance; write_aiger /tmp/tmpdwkedqwo/out.aig"

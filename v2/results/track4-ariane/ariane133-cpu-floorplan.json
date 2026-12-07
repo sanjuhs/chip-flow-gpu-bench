@@ -1,0 +1,43 @@
+{
+  "design": "ariane133",
+  "platform": "nangate45",
+  "mode": "cpu",
+  "threads": 8,
+  "target": "floorplan",
+  "wall_s": 492.9032528658863,
+  "stages": {
+    "1_1_yosys_canonicalize": {
+      "s": 12.13,
+      "peak_kib": 1240420
+    },
+    "1_2_yosys": {
+      "s": 269.86,
+      "peak_kib": 752920
+    },
+    "1_synth": {
+      "s": 3.51,
+      "peak_kib": 540948
+    },
+    "2_1_floorplan": {
+      "s": 187.29,
+      "peak_kib": 844696
+    },
+    "2_2_floorplan_macro": {
+      "s": 12.74,
+      "peak_kib": 329632
+    },
+    "2_3_floorplan_tapcell": {
+      "s": 0.67,
+      "peak_kib": 307972
+    },
+    "2_4_floorplan_pdn": {
+      "s": 3.08,
+      "peak_kib": 647428
+    },
+    "write_binary_libs": {
+      "s": 0.27,
+      "peak_kib": 93364
+    }
+  },
+  "finish": null
+}

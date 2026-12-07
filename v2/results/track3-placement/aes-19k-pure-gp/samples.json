@@ -1,0 +1,144 @@
+{
+  "name": "aes-19k-pure-gp",
+  "cupti_kernel_launches": {
+    "cpu": 0,
+    "gpu": 15124
+  },
+  "records": [
+    {
+      "mode": "cpu",
+      "threads": 1,
+      "pair": 1,
+      "placement_s": 21.85058,
+      "wall_s": 29.247892025159672,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 1,
+      "pair": 2,
+      "placement_s": 22.932385,
+      "wall_s": 30.30836938205175,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 1,
+      "pair": 3,
+      "placement_s": 21.906856,
+      "wall_s": 29.332603762857616,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 4,
+      "pair": 1,
+      "placement_s": 26.570036,
+      "wall_s": 33.94348946004175,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 4,
+      "pair": 2,
+      "placement_s": 26.78143,
+      "wall_s": 34.401315136114135,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 4,
+      "pair": 3,
+      "placement_s": 27.017279,
+      "wall_s": 34.47050716984086,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 8,
+      "pair": 1,
+      "placement_s": 25.686376,
+      "wall_s": 33.151790558127686,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 8,
+      "pair": 2,
+      "placement_s": 25.405931,
+      "wall_s": 32.82866215915419,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 8,
+      "pair": 3,
+      "placement_s": 26.679247,
+      "wall_s": 34.11311861593276,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 16,
+      "pair": 1,
+      "placement_s": 26.657728,
+      "wall_s": 34.16967196087353,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 16,
+      "pair": 2,
+      "placement_s": 27.245522,
+      "wall_s": 34.67570571694523,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "cpu",
+      "threads": 16,
+      "pair": 3,
+      "placement_s": 27.619816,
+      "wall_s": 35.38348088506609,
+      "movable": 18883,
+      "hpwl_um": 371440.2
+    },
+    {
+      "mode": "gpu",
+      "threads": 16,
+      "pair": 1,
+      "placement_s": 8.562419,
+      "wall_s": 16.60562194790691,
+      "movable": 18883,
+      "hpwl_um": 371199.5
+    },
+    {
+      "mode": "gpu",
+      "threads": 16,
+      "pair": 2,
+      "placement_s": 8.503438,
+      "wall_s": 16.512203165097162,
+      "movable": 18883,
+      "hpwl_um": 371199.5
+    },
+    {
+      "mode": "gpu",
+      "threads": 16,
+      "pair": 3,
+      "placement_s": 8.642432,
+      "wall_s": 16.070442432072014,
+      "movable": 18883,
+      "hpwl_um": 371059.5
+    }
+  ]
+}

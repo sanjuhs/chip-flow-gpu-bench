@@ -1,0 +1,422 @@
+14:45:27 [INFO] netlist.gv: gate-level netlist → simulating directly
+14:45:27 [INFO] Detected cell library: AIGPDK
+14:45:27 [WARN] (NL_SV_NETIO_UNDRIV) There are 288 nets without driving pins.
+14:45:27 [INFO] Loaded cell-model-IR descriptor 'aigpdk' (11 cells)
+14:45:27 [INFO] Starting clock tracing for 56609 cells...
+14:45:27 [INFO]   Processing seq cell 1 (DFF): _107944_
+14:45:27 [INFO]     Tracing clock pin 162193 for cell 54457...
+14:45:27 [INFO]   Processing seq cell 2 (DFF): _107945_
+14:45:27 [INFO]     Tracing clock pin 162196 for cell 54458...
+14:45:27 [INFO]   Processing seq cell 3 (DFF): _107946_
+14:45:27 [INFO]     Tracing clock pin 162199 for cell 54459...
+14:45:27 [INFO]   Processing seq cell 4 (DFF): _107947_
+14:45:27 [INFO]     Tracing clock pin 162202 for cell 54460...
+14:45:27 [INFO]   Processing seq cell 5 (DFF): _107948_
+14:45:27 [INFO]     Tracing clock pin 162205 for cell 54461...
+14:45:27 [INFO]   Processed 500 sequential cells (499 clock traces) in 1.080445ms...
+14:45:27 [INFO]   Processed 1000 sequential cells (999 clock traces) in 1.313761ms...
+14:45:27 [INFO]   Processed 1500 sequential cells (1499 clock traces) in 1.546702ms...
+14:45:27 [INFO]   Processed 2000 sequential cells (1999 clock traces) in 1.783435ms...
+14:45:27 [INFO] Clock tracing done in 1.855085ms, 2152 sequential cells
+14:45:27 [INFO] inferred clock port clk (posedge)
+14:45:27 [INFO] Starting AIG DFS build for 168649 pins...
+14:45:27 [INFO] AIG DFS build done in 45.913141ms, 55134 AIG pins created
+14:45:27 [INFO] interactive partitioning stage 0-max
+14:45:27 [INFO] current: 2184 endpoints, try 8 parts
+14:45:27 [DEBUG] jacquard::sim::setup: [src/sim/setup.rs:793] invoking partitioner (#parts 8)
+*******************************************************************************
+*                            Partitioning Context                             *
+*******************************************************************************
+Partitioning Parameters:
+  Hypergraph:                         
+  Mode:                               deep_multilevel
+  Objective:                          soed
+  Gain Policy:                        soed
+  Input File Format:                  hMetis
+  Instance Type:                      hypergraph
+  Preset Type:                        large_k
+  Partition Type:                     large_k_partitioning
+  k:                                  8
+  epsilon:                            0.2
+  seed:                               0
+  Number of V-Cycles:                 0
+  Ignore HE Size Threshold:           1000
+  Large HE Size Threshold:            100
+  Perform Parallel Recursion:         true
+-------------------------------------------------------------------------------
+Preprocessing Parameters:
+  Use Community Detection:            true
+  Disable C. D. for Mesh Graphs:      true
+
+  Community Detection Parameters:
+    Edge Weight Function:                uniform
+    Maximum Louvain-Pass Iterations:     5
+    Minimum Vertex Move Fraction:        0.01
+    Vertex Degree Sampling Threshold:    200000
+    Number of subrounds (deterministic): 16
+-------------------------------------------------------------------------------
+Coarsening Parameters:
+  Algorithm:                          multilevel_coarsener
+  Use Adaptive Edge Size:             true
+  Max Allowed Weight Multiplier:      1
+  Maximum Allowed Hypernode Weight:   14
+  Contraction Limit Multiplier:       500
+  Deep ML Contraction Limit Multi.:   160
+  Contraction Limit:                  4000
+  Minimum Shrink Factor:              1.01
+  Maximum Shrink Factor:              2.5
+  Vertex Degree Sampling Threshold:   200000
+  Number of subrounds (deterministic):16
+
+  Rating Parameters:
+    Rating Function:                  heavy_edge
+    Heavy Node Penalty:               no_penalty
+    Acceptance Policy:                best_prefer_unmatched
+-------------------------------------------------------------------------------
+Initial Partitioning Parameters:
+  Initial Partitioning Mode:          direct_kway
+  Number of Runs:                     5
+  Use Adaptive IP Runs:               true
+  Min Adaptive IP Runs:               3
+  Perform Refinement On Best:         true
+  Fm Refinement Rounds:               1
+  Remove Degree-Zero HNs Before IP:   true
+  Maximum Iterations of LP IP:        20
+  Initial Block Size of LP IP:        5
+
+Initial Partitioning Refinement Parameters:
+  Rebalancing Algorithm:              do_nothing
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        label_propagation
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+
+-------------------------------------------------------------------------------
+Refinement Parameters:
+  Rebalancing Algorithm:              advanced_rebalancer
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        label_propagation
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+-------------------------------------------------------------------------------
+Shared Memory Parameters:             
+  Number of Threads:                  22
+  Use Localized Random Shuffle:       false
+  Random Shuffle Block Size:          2
+------------------------------------------------------------------------------- 
+
+******************************************************************************** 
+*                                    Input                                     * 
+******************************************************************************** 
+Hypergraph Information 
+Name :  
+# HNs : 2184 # HEs : 6257 # pins: 81700 # graph edges: 559 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 1           
+| Q1 = 4            | Q1 = 1            | Q1 = 1            | Q1 = 4           
+| med= 6            | med= 1            | med= 2            | med= 4           
+| Q3 = 12           | Q3 = 2            | Q3 = 78           | Q3 = 45          
+| max= 1000         | max= 63           | max= 93           | max= 125         
+| avg= 13.0574      | avg= 4.9845       | avg= 37.4084      | avg= 25.1557     
+| sd = 26.7004      | sd = 12.1682      | sd = 38.5135      | sd = 24.2259     
+
+******************************************************************************** 
+*                              Preprocessing...                                * 
+******************************************************************************** 
+# Communities : 61 
+# HNs Per Community # Internal Pins     Internal Degree Sum 
+| min= 1            | min= 0            | min= 0           
+| Q1 = 1            | Q1 = 0            | Q1 = 0           
+| med= 1            | med= 0            | med= 0           
+| Q3 = 1            | Q3 = 1            | Q3 = 1           
+| max= 579          | max= 20930        | max= 20930       
+| avg= 35.8033      | avg= 1339.34      | avg= 1339.34     
+| sd = 131.882      | sd = 5098.33      | sd = 5098.33     
+******************************************************************************** 
+*                                Coarsening...                                 * 
+******************************************************************************** 
+Hypergraph Information 
+Name : Coarsened Hypergraph 
+# HNs : 2184 # HEs : 6257 # pins: 81700 # graph edges: 559 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 1           
+| Q1 = 4            | Q1 = 1            | Q1 = 1            | Q1 = 4           
+| med= 6            | med= 1            | med= 2            | med= 4           
+| Q3 = 12           | Q3 = 2            | Q3 = 78           | Q3 = 45          
+| max= 1000         | max= 63           | max= 93           | max= 125         
+| avg= 13.0574      | avg= 4.9845       | avg= 37.4084      | avg= 25.1557     
+| sd = 26.7004      | sd = 12.1682      | sd = 38.5135      | sd = 24.2259     
+
+******************************************************************************** 
+*                           Initial Partitioning...                            * 
+******************************************************************************** 
+Initial Partitioning Results: 
+soed       = 4 
+imbalance = 0.00269365 
+Part sizes and weights: 
+|block 0| =   620  w( 0 ) = 13717  max( 0 ) = 16482
+|block 1| =   523  w( 1 ) = 13717  max( 1 ) = 16482
+|block 2| =   520  w( 2 ) = 13733  max( 2 ) = 16482
+|block 3| =   521  w( 3 ) = 13773  max( 3 ) = 16482
+ 
+Initial Partitioning Algorithm Summary: 
+Number of Initial Partitioning Calls = 44 
+Average Number of Thread per IP Call = 1.84091 
+ 
+[1mAlgorithm                      Avg. Quality    Total Time (s)  Total Best Total Best (%)[0m
+greedy_round_robin_fm          158.455         0.0875279       30         68.1818         
+greedy_global_fm               549.864         0.0929057       4          9.09091         
+greedy_sequential_fm           0               0               0          0               
+random                         3213.95         0.0183193       0          0               
+bfs                            1341.23         0.0317886       0          0               
+label_propagation              0               0               0          0               
+greedy_round_robin_max_net     287.023         0.0739503       9          20.4545         
+greedy_global_max_net          0               0               0          0               
+greedy_sequential_max_net      364.841         0.060641        1          2.27273         
+
+******************************************************************************** 
+*                               Local Search...                                * 
+******************************************************************************** 
+Refinement after projecting partition to next level improved soed from 4 to 4 ( Improvement = 0 % )
+ 
+Extend number of blocks from 4 to 8 ( Current Number of Nodes = 2184 ) 
+Refinement improved soed from 1812 to 1812 ( Improvement = 0 % )
+ 
+Local Search Results: 
+soed       = 1812 
+imbalance = 0.0053873 
+Part sizes and weights: 
+|block 0| =  314  w( 0 ) = 6858  max( 0 ) = 8241
+|block 1| =  306  w( 1 ) = 6859  max( 1 ) = 8241
+|block 2| =  235  w( 2 ) = 6860  max( 2 ) = 8241
+|block 3| =  288  w( 3 ) = 6857  max( 3 ) = 8241
+|block 4| =  248  w( 4 ) = 6868  max( 4 ) = 8241
+|block 5| =  272  w( 5 ) = 6865  max( 5 ) = 8241
+|block 6| =  231  w( 6 ) = 6905  max( 6 ) = 8241
+|block 7| =  290  w( 7 ) = 6868  max( 7 ) = 8241
+ 
+Hypergraph Information 
+Name : Uncoarsened Hypergraph 
+# HNs : 2184 # HEs : 6257 # pins: 81700 # graph edges: 559 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 1           
+| Q1 = 4            | Q1 = 1            | Q1 = 1            | Q1 = 4           
+| med= 6            | med= 1            | med= 2            | med= 4           
+| Q3 = 12           | Q3 = 2            | Q3 = 78           | Q3 = 45          
+| max= 1000         | max= 63           | max= 93           | max= 125         
+| avg= 13.0574      | avg= 4.9845       | avg= 37.4084      | avg= 25.1557     
+| sd = 26.7004      | sd = 12.1682      | sd = 38.5135      | sd = 24.2259     
+-------------------------------------------------------------------------------- 
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 126 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 7 groups, avg level spread 0.4, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:45:31 [INFO] Timing packing: 125 groups, avg level spread 0.8, max spread 1
+14:45:31 [INFO] Timing packing: 6 groups, avg level spread 0.5, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 125 groups, avg level spread 0.7, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 5 groups, avg level spread 0.2, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:31 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:31 [INFO] interactive partition completed: 8 in total. merging started.
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 125 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 48 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 43 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 126 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 0 with 2 due to nstage degradation: 5 > 4
+14:45:32 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 0 with 5 due to nstage degradation: 5 > 4
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.2, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 51 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 43 groups, avg level spread 0.9, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:32 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 0 with 7 due to nstage degradation: 5 > 4
+14:45:32 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 0 with 6 due to nstage degradation: 5 > 4
+14:45:32 [INFO] part 0: #stages 3
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:32 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 127 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 53 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 127 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 126 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 1 with 7 due to nstage degradation: 5 > 4
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 126 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 55 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 55 groups, avg level spread 0.8, max spread 1
+14:45:33 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 1 with 4 due to nstage degradation: 5 > 4
+14:45:33 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 1 with 6 due to nstage degradation: 5 > 4
+14:45:33 [INFO] part 1: #stages 3
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:33 [INFO] Timing packing: 127 groups, avg level spread 0.8, max spread 1
+14:45:33 [INFO] Timing packing: 127 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 127 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 127 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 45 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 124 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 127 groups, avg level spread 0.9, max spread 1
+14:45:34 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 2 with 4 due to nstage degradation: 5 > 4
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 126 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 127 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 46 groups, avg level spread 0.9, max spread 1
+14:45:34 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 2 with 6 due to nstage degradation: 5 > 4
+14:45:34 [INFO] part 2: #stages 4
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 127 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:34 [INFO] Timing packing: 127 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 44 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 128 groups, avg level spread 1.0, max spread 1
+14:45:34 [INFO] Timing packing: 127 groups, avg level spread 0.9, max spread 1
+14:45:34 [INFO] Timing packing: 126 groups, avg level spread 0.9, max spread 1
+14:45:34 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 3 with 4 due to nstage degradation: 5 > 4
+14:45:34 [INFO] part 3: #stages 4
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:35 [INFO] Timing packing: 127 groups, avg level spread 0.8, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.7, max spread 1
+14:45:35 [INFO] Timing packing: 127 groups, avg level spread 0.8, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:35 [INFO] Timing packing: 49 groups, avg level spread 0.8, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 1.0, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:35 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 4 with 7 due to nstage degradation: 5 > 4
+14:45:35 [INFO] part 4: #stages 3
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:35 [INFO] Timing packing: 126 groups, avg level spread 0.7, max spread 1
+14:45:35 [INFO] Timing packing: 126 groups, avg level spread 0.8, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:35 [INFO] Timing packing: 43 groups, avg level spread 0.9, max spread 1
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:35 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 5 with 7 due to nstage degradation: 5 > 4
+14:45:35 [INFO] part 5: #stages 3
+14:45:35 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:45:36 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:36 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:45:36 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:45:36 [INFO] Timing packing: 37 groups, avg level spread 0.9, max spread 1
+14:45:36 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 6 with 7 due to nstage degradation: 5 > 4
+14:45:36 [INFO] part 6: #stages 3
+14:45:36 [INFO] part 7: #stages 4
+14:45:36 [INFO] after merging: 8 parts.
+14:45:36 [INFO] # of effective partitions in each stage: [8]
+14:45:36 [DEBUG] jacquard::flatten: [src/flatten.rs:1228] major stage 0: max total boomerang depth (w/ cost) 7
+14:45:36 [INFO] Built script for 264 blocks, reg/io state size 629, sram size 0, script size 293888
+Script hash: 5927911866584376717
+14:45:36 [INFO] No VCD scope specified - attempting auto-detection
+14:45:36 [DEBUG] jacquard::sim::vcd_io: [src/sim/vcd_io.rs:199] Searching for VCD scope containing 4 input ports
+14:45:36 [DEBUG] jacquard::sim::vcd_io: [src/sim/vcd_io.rs:203] Required ports: {"key", "clk", "state_in", "rst_n"}
+14:45:36 [INFO] Auto-detected VCD scope: top (matched common pattern 'top')
+14:45:36 [INFO] total number of cycles: 4097
+14:45:36 [INFO] write out vcd

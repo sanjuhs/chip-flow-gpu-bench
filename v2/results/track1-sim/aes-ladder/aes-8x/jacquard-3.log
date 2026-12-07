@@ -1,0 +1,270 @@
+14:44:09 [INFO] netlist.gv: gate-level netlist → simulating directly
+14:44:09 [INFO] Detected cell library: AIGPDK
+14:44:10 [WARN] (NL_SV_NETIO_UNDRIV) There are 288 nets without driving pins.
+14:44:10 [INFO] Loaded cell-model-IR descriptor 'aigpdk' (11 cells)
+14:44:10 [INFO] Starting clock tracing for 22887 cells...
+14:44:10 [INFO]   Processing seq cell 1 (DFF): _44292_
+14:44:10 [INFO]     Tracing clock pin 66469 for cell 22287...
+14:44:10 [INFO]   Processing seq cell 2 (DFF): _44293_
+14:44:10 [INFO]     Tracing clock pin 66472 for cell 22288...
+14:44:10 [INFO]   Processing seq cell 3 (DFF): _44294_
+14:44:10 [INFO]     Tracing clock pin 66475 for cell 22289...
+14:44:10 [INFO]   Processing seq cell 4 (DFF): _44295_
+14:44:10 [INFO]     Tracing clock pin 66478 for cell 22290...
+14:44:10 [INFO]   Processing seq cell 5 (DFF): _44296_
+14:44:10 [INFO]     Tracing clock pin 66481 for cell 22291...
+14:44:10 [INFO]   Processed 500 sequential cells (499 clock traces) in 600.962µs...
+14:44:10 [INFO] Clock tracing done in 650.463µs, 600 sequential cells
+14:44:10 [INFO] inferred clock port clk (posedge)
+14:44:10 [INFO] Starting AIG DFS build for 68269 pins...
+14:44:10 [INFO] AIG DFS build done in 14.313397ms, 22270 AIG pins created
+14:44:10 [INFO] interactive partitioning stage 0-max
+14:44:10 [INFO] current: 632 endpoints, try 3 parts
+14:44:10 [DEBUG] jacquard::sim::setup: [src/sim/setup.rs:793] invoking partitioner (#parts 3)
+*******************************************************************************
+*                            Partitioning Context                             *
+*******************************************************************************
+Partitioning Parameters:
+  Hypergraph:                         
+  Mode:                               deep_multilevel
+  Objective:                          soed
+  Gain Policy:                        soed
+  Input File Format:                  hMetis
+  Instance Type:                      hypergraph
+  Preset Type:                        large_k
+  Partition Type:                     large_k_partitioning
+  k:                                  3
+  epsilon:                            0.2
+  seed:                               0
+  Number of V-Cycles:                 0
+  Ignore HE Size Threshold:           1000
+  Large HE Size Threshold:            100
+  Perform Parallel Recursion:         true
+-------------------------------------------------------------------------------
+Preprocessing Parameters:
+  Use Community Detection:            true
+  Disable C. D. for Mesh Graphs:      true
+
+  Community Detection Parameters:
+    Edge Weight Function:                uniform
+    Maximum Louvain-Pass Iterations:     5
+    Minimum Vertex Move Fraction:        0.01
+    Vertex Degree Sampling Threshold:    200000
+    Number of subrounds (deterministic): 16
+-------------------------------------------------------------------------------
+Coarsening Parameters:
+  Algorithm:                          multilevel_coarsener
+  Use Adaptive Edge Size:             true
+  Max Allowed Weight Multiplier:      1
+  Maximum Allowed Hypernode Weight:   15
+  Contraction Limit Multiplier:       500
+  Deep ML Contraction Limit Multi.:   160
+  Contraction Limit:                  1500
+  Minimum Shrink Factor:              1.01
+  Maximum Shrink Factor:              2.5
+  Vertex Degree Sampling Threshold:   200000
+  Number of subrounds (deterministic):16
+
+  Rating Parameters:
+    Rating Function:                  heavy_edge
+    Heavy Node Penalty:               no_penalty
+    Acceptance Policy:                best_prefer_unmatched
+-------------------------------------------------------------------------------
+Initial Partitioning Parameters:
+  Initial Partitioning Mode:          direct_kway
+  Number of Runs:                     5
+  Use Adaptive IP Runs:               true
+  Min Adaptive IP Runs:               3
+  Perform Refinement On Best:         true
+  Fm Refinement Rounds:               1
+  Remove Degree-Zero HNs Before IP:   true
+  Maximum Iterations of LP IP:        20
+  Initial Block Size of LP IP:        5
+
+Initial Partitioning Refinement Parameters:
+  Rebalancing Algorithm:              do_nothing
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        label_propagation
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+
+-------------------------------------------------------------------------------
+Refinement Parameters:
+  Rebalancing Algorithm:              advanced_rebalancer
+  Refine Until No Improvement:        false
+  Relative Improvement Threshold:     0
+  Maximum Batch Size:                 1000
+  Min Border Vertices Per Thread:     0
+
+  Label Propagation Parameters:
+    Algorithm:                        label_propagation
+    Maximum Iterations:               5
+    Unconstrained:                    false
+    Rebalancing:                      true
+    HE Size Activation Threshold:     100
+    Relative Improvement Threshold:   -1
+
+  FM Parameters: 
+    Algorithm:                        fm_do_nothing
+
+  Flow Parameters: 
+    Algorithm:                        do_nothing
+-------------------------------------------------------------------------------
+Shared Memory Parameters:             
+  Number of Threads:                  22
+  Use Localized Random Shuffle:       false
+  Random Shuffle Block Size:          2
+------------------------------------------------------------------------------- 
+
+******************************************************************************** 
+*                                    Input                                     * 
+******************************************************************************** 
+Hypergraph Information 
+Name :  
+# HNs : 632 # HEs : 2838 # pins: 18459 # graph edges: 948 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 1           
+| Q1 = 2            | Q1 = 1            | Q1 = 2            | Q1 = 4           
+| med= 3            | med= 1            | med= 2            | med= 4           
+| Q3 = 6            | Q3 = 2            | Q3 = 68           | Q3 = 78          
+| max= 600          | max= 20           | max= 82           | max= 88          
+| avg= 6.50423      | avg= 1.58316      | avg= 29.2073      | avg= 34.9035     
+| sd = 14.4917      | sd = 1.2611       | sd = 33.4579      | sd = 36.2412     
+
+******************************************************************************** 
+*                              Preprocessing...                                * 
+******************************************************************************** 
+# Communities : 37 
+# HNs Per Community # Internal Pins     Internal Degree Sum 
+| min= 1            | min= 0            | min= 0           
+| Q1 = 1            | Q1 = 0            | Q1 = 0           
+| med= 1            | med= 0            | med= 0           
+| Q3 = 1            | Q3 = 0            | Q3 = 0           
+| max= 344          | max= 4513         | max= 4513        
+| avg= 17.0811      | avg= 498.892      | avg= 498.892     
+| sd = 58.6792      | sd = 1399.75      | sd = 1399.75     
+******************************************************************************** 
+*                                Coarsening...                                 * 
+******************************************************************************** 
+Hypergraph Information 
+Name : Coarsened Hypergraph 
+# HNs : 632 # HEs : 2838 # pins: 18459 # graph edges: 948 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 1           
+| Q1 = 2            | Q1 = 1            | Q1 = 2            | Q1 = 4           
+| med= 3            | med= 1            | med= 2            | med= 4           
+| Q3 = 6            | Q3 = 2            | Q3 = 68           | Q3 = 78          
+| max= 600          | max= 20           | max= 82           | max= 88          
+| avg= 6.50423      | avg= 1.58316      | avg= 29.2073      | avg= 34.9035     
+| sd = 14.4917      | sd = 1.2611       | sd = 33.4579      | sd = 36.2412     
+
+******************************************************************************** 
+*                           Initial Partitioning...                            * 
+******************************************************************************** 
+Initial Partitioning Results: 
+soed       = 258 
+imbalance = 0.0180879 
+Part sizes and weights: 
+|block 0| =   370  w( 0 ) = 14972  max( 0 ) = 17646
+|block 1| =   262  w( 1 ) =  7087  max( 1 ) =  8823
+ 
+Initial Partitioning Algorithm Summary: 
+Number of Initial Partitioning Calls = 1 
+Average Number of Thread per IP Call = 22 
+ 
+[1mAlgorithm                      Avg. Quality    Total Time (s)  Total Best Total Best (%)[0m
+greedy_round_robin_fm          186.25          0.00572427      0          0               
+greedy_global_fm               169.2           0.00867669      0          0               
+greedy_sequential_fm           0               0               0          0               
+random                         1244.5          0.00180942      0          0               
+bfs                            1122            0.0034171       0          0               
+label_propagation              0               0               0          0               
+greedy_round_robin_max_net     236             0.00771896      0          0               
+greedy_global_max_net          0               0               0          0               
+greedy_sequential_max_net      135.2           0.00649065      1          100             
+
+******************************************************************************** 
+*                               Local Search...                                * 
+******************************************************************************** 
+Refinement after projecting partition to next level improved soed from 258 to 258 ( Improvement = 0 % )
+ 
+Extend number of blocks from 2 to 3 ( Current Number of Nodes = 632 ) 
+Refinement improved soed from 489 to 489 ( Improvement = 0 % )
+ 
+Local Search Results: 
+soed       = 489 
+imbalance = 0.0509996 
+Part sizes and weights: 
+|block 0| =  162  w( 0 ) = 7728  max( 0 ) = 8823
+|block 1| =  175  w( 1 ) = 7175  max( 1 ) = 8823
+|block 2| =  295  w( 2 ) = 7156  max( 2 ) = 8823
+ 
+Hypergraph Information 
+Name : Uncoarsened Hypergraph 
+# HNs : 632 # HEs : 2838 # pins: 18459 # graph edges: 948 
+HE size             HE weight           HN degree           HN weight 
+| min= 2            | min= 1            | min= 0            | min= 1           
+| Q1 = 2            | Q1 = 1            | Q1 = 2            | Q1 = 4           
+| med= 3            | med= 1            | med= 2            | med= 4           
+| Q3 = 6            | Q3 = 2            | Q3 = 68           | Q3 = 78          
+| max= 600          | max= 20           | max= 82           | max= 88          
+| avg= 6.50423      | avg= 1.58316      | avg= 29.2073      | avg= 34.9035     
+| sd = 14.4917      | sd = 1.2611       | sd = 33.4579      | sd = 36.2412     
+-------------------------------------------------------------------------------- 
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 120 groups, avg level spread 0.8, max spread 1
+14:44:10 [INFO] Timing packing: 6 groups, avg level spread 0.3, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 102 groups, avg level spread 0.7, max spread 1
+14:44:10 [INFO] Timing packing: 123 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 8 groups, avg level spread 0.6, max spread 1
+14:44:10 [INFO] interactive partition completed: 3 in total. merging started.
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.0, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.8, max spread 1
+14:44:10 [INFO] Timing packing: 127 groups, avg level spread 0.3, max spread 1
+14:44:10 [INFO] Timing packing: 127 groups, avg level spread 0.7, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 125 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 29 groups, avg level spread 0.7, max spread 1
+14:44:10 [INFO] Timing packing: 125 groups, avg level spread 0.5, max spread 1
+14:44:10 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 0 with 1 due to nstage degradation: 6 > 4
+14:44:10 [INFO] part 0: #stages 4
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.1, max spread 1
+14:44:10 [INFO] Timing packing: 128 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 127 groups, avg level spread 0.7, max spread 1
+14:44:10 [INFO] Timing packing: 126 groups, avg level spread 0.9, max spread 1
+14:44:10 [INFO] Timing packing: 126 groups, avg level spread 0.8, max spread 1
+14:44:10 [INFO] Timing packing: 7 groups, avg level spread 0.4, max spread 1
+14:44:10 [DEBUG] jacquard::pe: [src/pe.rs:1036] skipped merging 1 with 2 due to nstage degradation: 6 > 4
+14:44:10 [INFO] part 1: #stages 4
+14:44:10 [INFO] part 2: #stages 3
+14:44:10 [INFO] after merging: 3 parts.
+14:44:10 [INFO] # of effective partitions in each stage: [3]
+14:44:10 [DEBUG] jacquard::flatten: [src/flatten.rs:1228] major stage 0: max total boomerang depth (w/ cost) 7
+14:44:10 [INFO] Built script for 264 blocks, reg/io state size 355, sram size 0, script size 158208
+Script hash: 9785522212666895859
+14:44:10 [INFO] No VCD scope specified - attempting auto-detection
+14:44:10 [DEBUG] jacquard::sim::vcd_io: [src/sim/vcd_io.rs:199] Searching for VCD scope containing 4 input ports
+14:44:10 [DEBUG] jacquard::sim::vcd_io: [src/sim/vcd_io.rs:203] Required ports: {"clk", "rst_n", "state_in", "key"}
+14:44:10 [INFO] Auto-detected VCD scope: top (matched common pattern 'top')
+14:44:10 [INFO] total number of cycles: 4097
+14:44:11 [INFO] write out vcd

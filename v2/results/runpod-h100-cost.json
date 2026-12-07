@@ -1,0 +1,24 @@
+{
+  "pod_id": "fm71k8bt0ujsp4",
+  "gpu": "NVIDIA H100 80GB HBM3 (sm_90)",
+  "cpu": "Intel Xeon Platinum 8470 (Sapphire Rapids, 26 vCPU allocation, 251 GB RAM)",
+  "cloud": "SECURE",
+  "datacenter": "US-MO-1",
+  "image": "nvidia/cuda:12.4.1-devel-ubuntu22.04",
+  "rate_usd_per_hour": 4.39,
+  "started_utc": "2026-12-07T13:20:16Z",
+  "deleted_utc": "2026-12-07T16:51:57Z",
+  "duration_seconds": 12701,
+  "estimated_total_usd": 15.49,
+  "deletion_verified_http": 404,
+  "toolchains": {
+    "yosys": "0.71+211 (OSS CAD Suite 2026-12-07)",
+    "verilator": "5.055 devel",
+    "berkeley_abc": "UC Berkeley ABC 1.01 (built from source -O3 -march=native)",
+    "culs": "5d62b64563b29354151638b67e510eeaa9cf88ed (CUDA sm_90)",
+    "openroad": "93e80ffb10e39dc3ab0a8aca889c84f5a0ba8e3b (+GPU Kokkos CUDA sm_90)",
+    "orfs": "5d5989f675a395269150ddaa589afc99b3d52696",
+    "jacquard": "source build --features cuda (264 blocks = 2x 132 H100 SMs)",
+    "nvlabs_gem": "source build (release)"
+  }
+}

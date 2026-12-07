@@ -1,0 +1,271 @@
+>> Dynamic heap size changed to: 2048.00 MB
+Running in script mode: "read /workspace/results/track2-logic/_inputs/rom4096.aig; resyn2; write /tmp/tmpr5bnefvp/out.aig".
+============================================
+
+*****Perform Balance*****
+Phase 1 time: 0.005465
+Max cover len: 2
+Total number of covers: 48705
+*** Max Level: 21
+Reconstruct complete! #reconstructed covers = 48705
+#nodes = 32856
+Phase 2 time: 0.022047
+Total time: 0.027706
+balance: alg time 0.03, full time 0.03
+
+*****Perform Rewrite*****
+ *** Topo sort time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 12 KB
+GPU memory usage: used = 5756.81 MB, free = 75324.19 MB, total = 81081.00 MB
+memory needed for Cut: 7.02 MB
+GPU memory usage: used = 5764.81 MB, free = 75316.19 MB, total = 81081.00 MB
+[ 0.566] Rewrite Iteration
+0 in EvaluateNode 
+[ 0.571] Finished GPU enumeration and pre-evaluation
+[ 0.571] Replacing sub-graphs
+0 after replace 
+N = 33120   n = 32868   n * RATIO = 75596
+before rebuild, nn = 32868
+after rebuild, n = 33085
+successfully replaced 184 cones (pos 184, zero 0), reverted 30 cones, compromised 10 cones, pre-eval rejected 32628 cones, small cut reject 0 cones, new idx reject 0 cones
+after replace, n = 33085
+[ 0.573] Finished eval and replace
+ *** Topo sort time: 0.00 sec
+[ 0.573] Rewrite Iteration Ends
+real reduction: 187
+** Total Time breakdown: ENUM 0.00, EVAL 0.00, REPLACE 0.00, REORDER 0.00, REDUNDANCY 0.00
+** Replace Time breakdown: COPYBACK 0.00, REID 0.00, CHOICE 0.00
+** CPU sequential time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 1024
+after rewrite, n = 33085
+
+*****Perform Strash*****
+rewrite: after rewrite, nNodes = 32591
+rewrite: alg time 0.01, full time 0.02
+
+*****Perform Refactor*****
+refactor: perform MFFC covering algorithm
+Refactor: setting cudaLimitStackSize = 65536
+Refactor: checked cudaLimitStackSize = 65536
+refactor: execute with maximum cut size = 12...
+Gathered 32 POs
+Total number of cones to be resyned: 3080
+Truth table computation time: 0.00 sec
+ISOP + factor time: 0.00 sec
+Insertion complete, idCounter = 63236
+Start reordering ...
+Reordered network new nObjs: 32567, original nObjs: 32604
+Reordering complete!
+ ** CPU sequential time: 0.00 sec
+Sequential reorder time: 0.00 secs
+
+*****Perform Strash*****
+
+*****Perform Balance*****
+Phase 1 time: 0.004169
+Max cover len: 4
+Total number of covers: 24738
+*** Max Level: 21
+Reconstruct complete! #reconstructed covers = 24738
+#nodes = 26799
+Phase 2 time: 0.017916
+Total time: 0.022182
+balance: alg time 0.02, full time 0.02
+
+*****Perform Rewrite*****
+ *** Topo sort time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 12 KB
+GPU memory usage: used = 5756.81 MB, free = 75324.19 MB, total = 81081.00 MB
+memory needed for Cut: 5.73 MB
+GPU memory usage: used = 5762.81 MB, free = 75318.19 MB, total = 81081.00 MB
+[ 0.647] Rewrite Iteration
+0 in EvaluateNode 
+[ 0.655] Finished GPU enumeration and pre-evaluation
+[ 0.655] Replacing sub-graphs
+0 after replace 
+N = 27022   n = 26811   n * RATIO = 61665
+before rebuild, nn = 26811
+after rebuild, n = 26976
+successfully replaced 90 cones (pos 90, zero 0), reverted 58 cones, compromised 1 cones, pre-eval rejected 26650 cones, small cut reject 0 cones, new idx reject 0 cones
+after replace, n = 26976
+[ 0.656] Finished eval and replace
+ *** Topo sort time: 0.00 sec
+[ 0.657] Rewrite Iteration Ends
+real reduction: 95
+** Total Time breakdown: ENUM 0.01, EVAL 0.00, REPLACE 0.00, REORDER 0.00, REDUNDANCY 0.00
+** Replace Time breakdown: COPYBACK 0.00, REID 0.00, CHOICE 0.00
+** CPU sequential time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 1024
+after rewrite, n = 26976
+
+*****Perform Strash*****
+rewrite: after rewrite, nNodes = 26704
+rewrite: alg time 0.02, full time 0.03
+
+*****Perform Rewrite*****
+rewrite: use zeros activated!
+ *** Topo sort time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 12 KB
+GPU memory usage: used = 5756.81 MB, free = 75324.19 MB, total = 81081.00 MB
+memory needed for Cut: 5.71 MB
+GPU memory usage: used = 5762.81 MB, free = 75318.19 MB, total = 81081.00 MB
+[ 0.672] Rewrite Iteration
+0 in EvaluateNode 
+[ 0.676] Finished GPU enumeration and pre-evaluation
+[ 0.677] Replacing sub-graphs
+0 after replace 
+N = 43102   n = 26716   n * RATIO = 61446
+before rebuild, nn = 26716
+after rebuild, n = 41825
+successfully replaced 8127 cones (pos 388, zero 7739), reverted 70 cones, compromised 1345 cones, pre-eval rejected 3410 cones, small cut reject 0 cones, new idx reject 13752 cones
+after replace, n = 41825
+[ 0.678] Finished eval and replace
+ *** Topo sort time: 0.00 sec
+[ 0.679] Rewrite Iteration Ends
+real reduction: 393
+** Total Time breakdown: ENUM 0.01, EVAL 0.00, REPLACE 0.00, REORDER 0.00, REDUNDANCY 0.00
+** Replace Time breakdown: COPYBACK 0.00, REID 0.00, CHOICE 0.00
+** CPU sequential time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 1024
+after rewrite, n = 41825
+
+*****Perform Strash*****
+rewrite: after rewrite, nNodes = 26308
+rewrite: alg time 0.01, full time 0.02
+
+*****Perform Rewrite*****
+rewrite: use zeros activated!
+ *** Topo sort time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 12 KB
+GPU memory usage: used = 5756.81 MB, free = 75324.19 MB, total = 81081.00 MB
+memory needed for Cut: 5.62 MB
+GPU memory usage: used = 5762.81 MB, free = 75318.19 MB, total = 81081.00 MB
+[ 0.691] Rewrite Iteration
+0 in EvaluateNode 
+[ 0.695] Finished GPU enumeration and pre-evaluation
+[ 0.696] Replacing sub-graphs
+0 after replace 
+N = 49112   n = 26320   n * RATIO = 60535
+before rebuild, nn = 26320
+after rebuild, n = 45528
+successfully replaced 10696 cones (pos 72, zero 10624), reverted 160 cones, compromised 2090 cones, pre-eval rejected 2963 cones, small cut reject 0 cones, new idx reject 10395 cones
+after replace, n = 45528
+[ 0.697] Finished eval and replace
+ *** Topo sort time: 0.00 sec
+[ 0.698] Rewrite Iteration Ends
+real reduction: 82
+** Total Time breakdown: ENUM 0.01, EVAL 0.01, REPLACE 0.01, REORDER 0.00, REDUNDANCY 0.00
+** Replace Time breakdown: COPYBACK 0.00, REID 0.00, CHOICE 0.00
+** CPU sequential time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 1024
+after rewrite, n = 45528
+
+*****Perform Strash*****
+rewrite: after rewrite, nNodes = 26226
+rewrite: alg time 0.01, full time 0.02
+
+*****Perform Balance*****
+Phase 1 time: 0.002339
+Max cover len: 4
+Total number of covers: 21012
+*** Max Level: 22
+Reconstruct complete! #reconstructed covers = 21012
+#nodes = 26212
+Phase 2 time: 0.030733
+Total time: 0.033176
+balance: alg time 0.03, full time 0.03
+
+*****Perform Refactor*****
+refactor: use zeros activated!
+refactor: perform MFFC covering algorithm
+Refactor: setting cudaLimitStackSize = 65536
+Refactor: checked cudaLimitStackSize = 65536
+refactor: execute with maximum cut size = 12...
+Gathered 32 POs
+Total number of cones to be resyned: 3059
+Truth table computation time: 0.00 sec
+ISOP + factor time: 0.01 sec
+Insertion complete, idCounter = 47306
+Start reordering ...
+Reordered network new nObjs: 26216, original nObjs: 26225
+Reordering complete!
+ ** CPU sequential time: 0.00 sec
+Sequential reorder time: 0.00 secs
+
+*****Perform Strash*****
+
+*****Perform Rewrite*****
+rewrite: use zeros activated!
+ *** Topo sort time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 12 KB
+GPU memory usage: used = 5756.81 MB, free = 75324.19 MB, total = 81081.00 MB
+memory needed for Cut: 5.60 MB
+GPU memory usage: used = 5762.81 MB, free = 75318.19 MB, total = 81081.00 MB
+[ 0.776] Rewrite Iteration
+0 in EvaluateNode 
+[ 0.786] Finished GPU enumeration and pre-evaluation
+[ 0.787] Replacing sub-graphs
+0 after replace 
+N = 45429   n = 26215   n * RATIO = 60294
+before rebuild, nn = 26215
+after rebuild, n = 43342
+successfully replaced 8116 cones (pos 38, zero 8078), reverted 31 cones, compromised 1466 cones, pre-eval rejected 5767 cones, small cut reject 0 cones, new idx reject 10820 cones
+after replace, n = 43342
+[ 0.791] Finished eval and replace
+ *** Topo sort time: 0.00 sec
+[ 0.792] Rewrite Iteration Ends
+real reduction: 46
+** Total Time breakdown: ENUM 0.01, EVAL 0.01, REPLACE 0.01, REORDER 0.00, REDUNDANCY 0.00
+** Replace Time breakdown: COPYBACK 0.00, REID 0.00, CHOICE 0.00
+** CPU sequential time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 1024
+after rewrite, n = 43342
+
+*****Perform Strash*****
+rewrite: after rewrite, nNodes = 26157
+rewrite: alg time 0.02, full time 0.03
+
+*****Perform Rewrite*****
+rewrite: use zeros activated!
+ *** Topo sort time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 12 KB
+GPU memory usage: used = 5756.81 MB, free = 75324.19 MB, total = 81081.00 MB
+memory needed for Cut: 5.59 MB
+GPU memory usage: used = 5762.81 MB, free = 75318.19 MB, total = 81081.00 MB
+[ 0.812] Rewrite Iteration
+0 in EvaluateNode 
+[ 0.820] Finished GPU enumeration and pre-evaluation
+[ 0.821] Replacing sub-graphs
+0 after replace 
+N = 40309   n = 26169   n * RATIO = 60188
+before rebuild, nn = 26169
+after rebuild, n = 38485
+successfully replaced 6586 cones (pos 64, zero 6522), reverted 30 cones, compromised 951 cones, pre-eval rejected 6494 cones, small cut reject 0 cones, new idx reject 12093 cones
+after replace, n = 38485
+[ 0.822] Finished eval and replace
+ *** Topo sort time: 0.00 sec
+[ 0.824] Rewrite Iteration Ends
+real reduction: 64
+** Total Time breakdown: ENUM 0.02, EVAL 0.01, REPLACE 0.01, REORDER 0.00, REDUNDANCY 0.00
+** Replace Time breakdown: COPYBACK 0.00, REID 0.00, CHOICE 0.00
+** CPU sequential time: 0.00 sec
+GPUSolver: setting cudaLimitStackSize = 1024
+after rewrite, n = 38485
+
+*****Perform Strash*****
+rewrite: after rewrite, nNodes = 26093
+rewrite: alg time 0.03, full time 0.03
+
+*****Perform Balance*****
+Phase 1 time: 0.002190
+Max cover len: 5
+Total number of covers: 20239
+*** Max Level: 20
+Reconstruct complete! #reconstructed covers = 20239
+#nodes = 26044
+Phase 2 time: 0.029526
+Total time: 0.031800
+balance: alg time 0.03, full time 0.03
+
+*****Perform Strash*****
+Output AIG file saved at path: /tmp/tmpr5bnefvp/out.aig

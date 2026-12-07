@@ -1,0 +1,5 @@
+`verilator_config
+lint_off -rule DECLFILENAME
+lint_off -rule EOFNEWLINE
+lint_off -rule UNDRIVEN -file "/Users/sanju/Desktop/coding/llm-hardware/chip-design/chip-flow-gpu-bench/design/runs/initial/tmp/0c98290b343b4b70afb7df8d41a66b90.bb.v"
+lint_off -rule UNUSEDSIGNAL -file "/Users/sanju/Desktop/coding/llm-hardware/chip-design/chip-flow-gpu-bench/design/runs/initial/tmp/0c98290b343b4b70afb7df8d41a66b90.bb.v"

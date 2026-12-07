@@ -1,0 +1,1122 @@
+OpenROAD bazel-nostamp 
+Features included (+) or not (-): +GPU -GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  5.130  5.600 ) ( 1260.840 1260.000 ) um
+[INFO GPL-0016] Core area:                  1575162.624 um^2
+[INFO GPL-0036] Movable instances area:     297392.256 um^2
+[INFO GPL-0037] Total instances area:       731998.750 um^2
+[INFO GPL-0035] Pin density area adjust:     23143.726 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:            169469
+[INFO GPL-0007] Movable instances:              159034
+[INFO GPL-0008] Fixed instances:                 10391
+[INFO GPL-0009] Dummy instances:                    44
+[INFO GPL-0010] Number of nets:                 187894
+[INFO GPL-0011] Number of pins:                 607580
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 1265.990 1265.990 ) um
+[INFO GPL-0013] Placement BBox: (  5.130  5.600 ) ( 1260.840 1260.000 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                1575162.624 um^2
+[INFO GPL-0017] Fixed instances area:       476570.122 um^2
+[INFO GPL-0018] Movable instances area:     320535.982 um^2
+[INFO GPL-0019] Utilization:                    29.177 %
+[INFO GPL-0020] Standard cells area:        320535.982 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 159034	Core center = 0	Region center = 0
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.6500
+[INFO GPL-0024] Movable insts average area:      2.016 um^2
+[INFO GPL-0025] Ideal bin area:                  3.101 um^2
+[INFO GPL-0026] Ideal bin count:                507986
+[INFO GPL-0027] Total bin area:             1575162.624 um^2
+[INFO GPL-0028] Bin count (X, Y):         512 ,    512
+[INFO GPL-0029] Bin size (W * H):       2.453 *  2.450 um
+[INFO GPL-0030] Number of bins:                 262144
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9799 |  5.989926e+06 |   +0.00% |  7.54e-15 |      
+       10 |   0.8812 |  4.679377e+06 |  -21.88% |  1.23e-14 |      
+       20 |   0.8588 |  4.372283e+06 |   -6.56% |  2.00e-14 |      
+       30 |   0.8564 |  4.087878e+06 |   -6.50% |  3.26e-14 |      
+       40 |   0.8630 |  3.827968e+06 |   -6.36% |  5.31e-14 |      
+       50 |   0.8746 |  3.577601e+06 |   -6.54% |  8.64e-14 |      
+       60 |   0.8895 |  3.373069e+06 |   -5.72% |  1.41e-13 |      
+       70 |   0.9056 |  3.204854e+06 |   -4.99% |  2.29e-13 |      
+       80 |   0.9071 |  3.068897e+06 |   -4.24% |  3.73e-13 |      
+       90 |   0.9136 |  2.938869e+06 |   -4.24% |  6.08e-13 |      
+      100 |   0.9241 |  2.817829e+06 |   -4.12% |  9.91e-13 |      
+      110 |   0.9326 |  2.708354e+06 |   -3.89% |  1.61e-12 |      
+      120 |   0.9346 |  2.626412e+06 |   -3.03% |  2.63e-12 |      
+      130 |   0.9320 |  2.595432e+06 |   -1.18% |  4.28e-12 |      
+      140 |   0.9260 |  2.653095e+06 |   +2.22% |  6.90e-12 |      
+      150 |   0.9130 |  2.813508e+06 |   +6.05% |  1.09e-11 |      
+      160 |   0.8922 |  3.041466e+06 |   +8.10% |  1.69e-11 |      
+      170 |   0.8686 |  3.279015e+06 |   +7.81% |  2.61e-11 |      
+      180 |   0.8458 |  3.481923e+06 |   +6.19% |  4.06e-11 |      
+      190 |   0.8174 |  3.652238e+06 |   +4.89% |  6.36e-11 |      
+      200 |   0.7831 |  3.813972e+06 |   +4.43% |  1.00e-10 |      
+      210 |   0.7516 |  3.953854e+06 |   +3.67% |  1.58e-10 |      
+      220 |   0.7185 |  4.044010e+06 |   +2.28% |  2.52e-10 |      
+      230 |   0.6867 |  4.104308e+06 |   +1.49% |  4.05e-10 |      
+      240 |   0.6471 |  4.096927e+06 |   -0.18% |  6.59e-10 |      
+      250 |   0.6006 |  4.175809e+06 |   +1.93% |  1.05e-09 |      
+      260 |   0.5565 |  4.211837e+06 |   +0.86% |  1.70e-09 |      
+      270 |   0.5080 |  4.256951e+06 |   +1.07% |  2.75e-09 |      
+      280 |   0.4630 |  4.303994e+06 |   +1.11% |  4.44e-09 |      
+      290 |   0.4147 |  4.341488e+06 |   +0.87% |  7.16e-09 |      
+      300 |   0.3693 |  4.370086e+06 |   +0.66% |  1.16e-08 |      
+      310 |   0.3300 |  4.377027e+06 |   +0.16% |  1.81e-08 |      
+      320 |   0.2989 |  4.369647e+06 |   -0.17% |  2.66e-08 |      
+      330 |   0.2672 |  4.361140e+06 |   -0.19% |  3.92e-08 |      
+      340 |   0.2385 |  4.345627e+06 |   -0.36% |  5.78e-08 |      
+      350 |   0.2117 |  4.335160e+06 |   -0.24% |  8.51e-08 |      
+      360 |   0.1854 |  4.330268e+06 |   -0.11% |  1.25e-07 |      
+      370 |   0.1627 |  4.327415e+06 |   -0.07% |  1.85e-07 |      
+      380 |   0.1411 |  4.330163e+06 |   +0.06% |  2.72e-07 |      
+      390 |   0.1219 |  4.346942e+06 |   +0.39% |  4.00e-07 |      
+      400 |   0.1035 |  4.396133e+06 |   +1.13% |  5.84e-07 |      
+      403 |   0.0985 |  4.426124e+06 |          |  6.77e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 403
+[INFO GPL-1002] Placed Cell Area            320535.9822
+[INFO GPL-1003] Available Free Area         1098592.5020
+[INFO GPL-1004] Minimum Feasible Density        0.3000 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.3242
+[INFO GPL-1008]     - For 80% usage of free space: 0.3647
+[INFO GPL-1009]     - For 50% usage of free space: 0.5835
+[INFO GPL-1014] Final placement area: 320535.98 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 4427568.25
+PLACEMENT_SECONDS=49.771545
+[WARNING DPL-0387] BTerm axi_req_o[0] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[100] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[101] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[102] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[103] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[104] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[105] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[106] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[107] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[108] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[109] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[10] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[110] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[111] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[112] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[113] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[114] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[115] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[116] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[117] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[118] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[119] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[11] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[120] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[121] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[122] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[123] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[124] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[125] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[126] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[127] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[128] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[129] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[12] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[130] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[131] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[132] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[133] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[134] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[135] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[136] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[137] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[138] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[139] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[13] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[140] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[141] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[142] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[143] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[144] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[145] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[146] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[147] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[148] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[149] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[14] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[150] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[151] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[152] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[153] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[154] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[155] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[156] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[157] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[158] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[159] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[15] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[160] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[161] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[162] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[163] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[164] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[165] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[166] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[167] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[168] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[169] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[16] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[170] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[171] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[172] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[173] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[174] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[175] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[176] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[177] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[178] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[179] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[17] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[180] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[181] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[182] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[183] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[184] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[185] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[186] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[187] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[188] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[189] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[18] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[190] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[191] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[192] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[193] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[194] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[195] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[196] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[197] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[198] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[199] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[19] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[1] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[200] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[201] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[202] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[203] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[204] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[205] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[206] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[207] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[208] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[209] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[20] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[210] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[211] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[212] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[213] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[214] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[215] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[216] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[217] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[218] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[219] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[21] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[220] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[221] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[222] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[223] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[224] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[225] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[226] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[227] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[228] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[229] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[22] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[230] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[231] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[232] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[233] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[234] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[235] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[236] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[237] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[238] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[239] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[23] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[240] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[241] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[242] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[243] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[244] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[245] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[246] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[247] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[248] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[249] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[24] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[250] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[251] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[252] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[253] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[254] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[255] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[256] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[257] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[258] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[259] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[25] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[260] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[261] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[262] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[263] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[264] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[265] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[266] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[267] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[268] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[269] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[26] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[270] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[271] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[272] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[273] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[274] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[275] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[276] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[277] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[27] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[28] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[29] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[2] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[30] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[31] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[32] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[33] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[34] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[35] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[36] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[37] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[38] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[39] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[3] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[40] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[41] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[42] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[43] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[44] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[45] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[46] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[47] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[48] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[49] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[4] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[50] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[51] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[52] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[53] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[54] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[55] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[56] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[57] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[58] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[59] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[5] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[60] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[61] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[62] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[63] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[64] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[65] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[66] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[67] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[68] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[69] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[6] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[70] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[71] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[72] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[73] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[74] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[75] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[76] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[77] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[78] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[79] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[7] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[80] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[81] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[82] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[83] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[84] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[85] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[86] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[87] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[88] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[89] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[8] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[90] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[91] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[92] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[93] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[94] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[95] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[96] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[97] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[98] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[99] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[9] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[0] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[10] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[11] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[12] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[13] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[14] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[15] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[16] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[17] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[18] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[19] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[1] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[20] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[21] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[22] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[23] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[24] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[25] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[26] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[27] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[28] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[29] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[2] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[30] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[31] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[32] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[33] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[34] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[35] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[36] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[37] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[38] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[39] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[3] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[40] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[41] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[42] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[43] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[44] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[45] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[46] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[47] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[48] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[49] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[4] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[50] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[51] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[52] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[53] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[54] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[55] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[56] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[57] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[58] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[59] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[5] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[60] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[61] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[62] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[63] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[64] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[65] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[66] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[67] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[68] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[69] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[6] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[70] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[71] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[72] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[73] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[74] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[75] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[76] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[77] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[78] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[79] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[7] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[80] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[81] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[8] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[9] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[0] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[10] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[11] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[12] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[13] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[14] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[15] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[16] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[17] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[18] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[19] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[1] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[20] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[21] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[22] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[23] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[24] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[25] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[26] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[27] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[28] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[29] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[2] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[30] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[31] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[32] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[33] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[34] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[35] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[36] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[37] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[38] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[39] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[3] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[40] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[41] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[42] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[43] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[44] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[45] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[46] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[47] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[48] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[49] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[4] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[50] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[51] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[52] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[53] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[54] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[55] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[56] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[57] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[58] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[59] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[5] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[60] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[61] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[62] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[63] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[6] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[7] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[8] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[9] is unplaced.
+[WARNING DPL-0387] BTerm clk_i is unplaced.
+[WARNING DPL-0387] BTerm debug_req_i is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[0] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[10] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[11] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[12] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[13] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[14] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[15] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[16] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[17] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[18] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[19] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[1] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[20] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[21] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[22] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[23] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[24] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[25] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[26] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[27] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[28] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[29] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[2] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[30] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[31] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[32] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[33] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[34] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[35] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[36] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[37] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[38] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[39] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[3] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[40] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[41] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[42] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[43] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[44] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[45] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[46] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[47] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[48] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[49] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[4] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[50] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[51] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[52] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[53] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[54] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[55] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[56] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[57] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[58] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[59] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[5] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[60] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[61] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[62] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[63] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[6] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[7] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[8] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[9] is unplaced.
+[WARNING DPL-0387] BTerm ipi_i is unplaced.
+[WARNING DPL-0387] BTerm irq_i[0] is unplaced.
+[WARNING DPL-0387] BTerm irq_i[1] is unplaced.
+[WARNING DPL-0387] BTerm rst_ni is unplaced.
+[WARNING DPL-0387] BTerm time_irq_i is unplaced.
+[INFO DPL-0006] Core area: 1575162.62 um^2
+[INFO DPL-0007] Movable instances area: 297392.26 um^2
+[INFO DPL-0008] Fixed instances area within core: 419192.33 um^2
+[INFO DPL-0009] Utilization: 45.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 169293 cells
+[INFO DPL-0393]   height 30 row(s): 132 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |      41087 |     12009 |     29003
+        1 |        125 |        39 |        86
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 3.32s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves              164905
+total displacement     206646.7 u
+average displacement        1.2 u
+max displacement           42.1 u
+original HPWL         4427568.2 u
+legalized HPWL        4522397.8 u
+delta HPWL                    2 %
+
+[WARNING DPL-0387] BTerm axi_req_o[0] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[100] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[101] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[102] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[103] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[104] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[105] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[106] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[107] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[108] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[109] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[10] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[110] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[111] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[112] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[113] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[114] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[115] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[116] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[117] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[118] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[119] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[11] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[120] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[121] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[122] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[123] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[124] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[125] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[126] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[127] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[128] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[129] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[12] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[130] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[131] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[132] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[133] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[134] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[135] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[136] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[137] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[138] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[139] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[13] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[140] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[141] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[142] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[143] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[144] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[145] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[146] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[147] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[148] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[149] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[14] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[150] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[151] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[152] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[153] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[154] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[155] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[156] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[157] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[158] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[159] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[15] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[160] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[161] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[162] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[163] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[164] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[165] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[166] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[167] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[168] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[169] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[16] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[170] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[171] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[172] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[173] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[174] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[175] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[176] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[177] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[178] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[179] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[17] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[180] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[181] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[182] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[183] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[184] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[185] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[186] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[187] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[188] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[189] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[18] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[190] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[191] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[192] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[193] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[194] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[195] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[196] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[197] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[198] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[199] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[19] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[1] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[200] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[201] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[202] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[203] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[204] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[205] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[206] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[207] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[208] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[209] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[20] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[210] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[211] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[212] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[213] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[214] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[215] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[216] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[217] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[218] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[219] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[21] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[220] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[221] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[222] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[223] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[224] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[225] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[226] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[227] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[228] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[229] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[22] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[230] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[231] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[232] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[233] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[234] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[235] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[236] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[237] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[238] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[239] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[23] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[240] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[241] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[242] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[243] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[244] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[245] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[246] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[247] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[248] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[249] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[24] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[250] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[251] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[252] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[253] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[254] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[255] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[256] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[257] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[258] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[259] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[25] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[260] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[261] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[262] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[263] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[264] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[265] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[266] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[267] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[268] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[269] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[26] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[270] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[271] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[272] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[273] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[274] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[275] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[276] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[277] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[27] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[28] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[29] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[2] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[30] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[31] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[32] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[33] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[34] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[35] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[36] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[37] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[38] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[39] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[3] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[40] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[41] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[42] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[43] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[44] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[45] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[46] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[47] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[48] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[49] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[4] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[50] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[51] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[52] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[53] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[54] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[55] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[56] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[57] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[58] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[59] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[5] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[60] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[61] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[62] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[63] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[64] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[65] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[66] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[67] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[68] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[69] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[6] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[70] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[71] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[72] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[73] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[74] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[75] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[76] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[77] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[78] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[79] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[7] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[80] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[81] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[82] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[83] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[84] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[85] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[86] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[87] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[88] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[89] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[8] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[90] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[91] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[92] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[93] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[94] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[95] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[96] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[97] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[98] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[99] is unplaced.
+[WARNING DPL-0387] BTerm axi_req_o[9] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[0] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[10] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[11] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[12] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[13] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[14] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[15] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[16] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[17] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[18] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[19] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[1] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[20] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[21] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[22] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[23] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[24] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[25] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[26] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[27] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[28] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[29] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[2] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[30] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[31] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[32] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[33] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[34] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[35] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[36] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[37] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[38] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[39] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[3] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[40] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[41] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[42] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[43] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[44] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[45] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[46] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[47] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[48] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[49] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[4] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[50] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[51] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[52] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[53] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[54] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[55] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[56] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[57] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[58] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[59] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[5] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[60] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[61] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[62] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[63] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[64] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[65] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[66] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[67] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[68] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[69] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[6] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[70] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[71] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[72] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[73] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[74] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[75] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[76] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[77] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[78] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[79] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[7] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[80] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[81] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[8] is unplaced.
+[WARNING DPL-0387] BTerm axi_resp_i[9] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[0] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[10] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[11] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[12] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[13] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[14] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[15] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[16] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[17] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[18] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[19] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[1] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[20] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[21] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[22] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[23] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[24] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[25] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[26] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[27] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[28] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[29] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[2] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[30] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[31] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[32] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[33] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[34] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[35] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[36] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[37] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[38] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[39] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[3] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[40] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[41] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[42] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[43] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[44] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[45] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[46] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[47] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[48] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[49] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[4] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[50] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[51] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[52] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[53] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[54] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[55] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[56] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[57] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[58] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[59] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[5] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[60] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[61] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[62] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[63] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[6] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[7] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[8] is unplaced.
+[WARNING DPL-0387] BTerm boot_addr_i[9] is unplaced.
+[WARNING DPL-0387] BTerm clk_i is unplaced.
+[WARNING DPL-0387] BTerm debug_req_i is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[0] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[10] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[11] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[12] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[13] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[14] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[15] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[16] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[17] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[18] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[19] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[1] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[20] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[21] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[22] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[23] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[24] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[25] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[26] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[27] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[28] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[29] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[2] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[30] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[31] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[32] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[33] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[34] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[35] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[36] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[37] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[38] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[39] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[3] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[40] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[41] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[42] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[43] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[44] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[45] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[46] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[47] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[48] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[49] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[4] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[50] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[51] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[52] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[53] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[54] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[55] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[56] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[57] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[58] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[59] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[5] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[60] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[61] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[62] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[63] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[6] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[7] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[8] is unplaced.
+[WARNING DPL-0387] BTerm hart_id_i[9] is unplaced.
+[WARNING DPL-0387] BTerm ipi_i is unplaced.
+[WARNING DPL-0387] BTerm irq_i[0] is unplaced.
+[WARNING DPL-0387] BTerm irq_i[1] is unplaced.
+[WARNING DPL-0387] BTerm rst_ni is unplaced.
+[WARNING DPL-0387] BTerm time_irq_i is unplaced.
+Design area 716585 um^2 45% utilization.

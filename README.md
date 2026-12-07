@@ -1,57 +1,135 @@
-# GPU benchmarks for a chip design flow
+# GPU vs. CPU Benchmarks for Large-Scale Chip Design (v2 — NVIDIA H100)
 
-Can a GPU shorten the time from a Verilog change to a verified layout? This benchmark records wall time and correctness for an independent, synchronous 16-word ROM, and for Nangate45 AES, with separate workloads for logic optimization and placement. All results are measured on the named host. [Reproduction commands](WORKFLOW.md) · [Raw samples](results/)
+How much faster is a modern datacenter GPU (**NVIDIA H100 80GB HBM3**) than a modern server CPU (**Intel Xeon Platinum 8470**, up to 16 threads) across the open-source chip design flow — from RTL/gate-level simulation and million-node logic synthesis to 159k-cell RISC-V placement and full RTL-to-GDS?
 
-On a single RunPod A40, CUDA placement delivered **8.27×** on an isolated AES placement fixture. In full implementations, the small SKY130 ROM finished its timing and physical checks **1.063×** faster, and a larger Nangate45 AES took essentially the same time to reach routed GDS in one pair (**0.998×**). For the original 65-task MiniROM grader, four CPU workers provided the largest verified throughput gain, **3.72×**. [MiniROM batch data](results/m4pro-minirom-batch.json)
+All v2 measurements were collected in clean isolation (zero background builds, modern compiled-from-source toolchains, CUPTI-verified CUDA kernel launches, and quality/equivalence checks) on a single RunPod **H100 80GB HBM3** instance (`$15.49` total rental, deleted and verified `HTTP 404`).
 
-![CPU and CUDA placement, full-flow elapsed time and the global placement and detailed routing steps for a SKY130 ROM and Nangate45 AES](results/layout/flow-times.png)
+- **Reproducible container:** [v2/Dockerfile](v2/Dockerfile)
+- **Raw JSONs & logs:** [v2/results/](v2/results/) · [Cost & environment record](v2/results/runpod-h100-cost.json)
+- **Archived exploratory pilot (small ROM / A40):** [archive/pilot-v1/](archive/pilot-v1/)
 
-The one A40 rental lasted 47 minutes 33 seconds, including tool builds and setup. The estimated total was **$0.47** at $0.59/hour plus ephemeral storage. The pod was deleted and its absence verified. [Cost record](results/runpod-cost.json) · [RunPod storage pricing](https://docs.runpod.io/pods/pricing)
+---
 
-## Measurements
+## Executive Summary
 
-Speedup is CPU time divided by GPU-path time. Each entry below is the median of three fresh runs per arm. The two columns of each row use the same host and input.
+1. **At real chip scale, GPUs deliver massive, indisputable kernel speedups — often with better QoR:**
+   - **Logic synthesis (`CULS sm_90` vs. modern Berkeley ABC `-O3`):** **12.56×** faster at **1.08M AND nodes** (`59.57 s → 4.74 s`) and **23.67×** faster at **5.01M AND nodes** (`299.27 s → 12.64 s`), while producing **34,642 fewer output AND nodes** than ABC.
+   - **Global placement (`OpenROAD Kokkos CUDA` vs. `OpenROAD CPU`):** **11.60×** faster than 1-thread Xeon 8470 and **7.40×** faster than 16-thread Xeon 8470 on **Ariane133** (**159,034 movable cells + 132 SRAM macros**: `65.19 s / 41.58 s → 5.62 s`), with `15,004` CUPTI-verified CUDA launches and slightly better legalized HPWL.
+   - **Full-SoC gate-level simulation (`Jacquard CUDA`, 264 blocks):** Sustained **20.0 kHz** on **RocketChip** (`394,650` cells, 298,766 cycles in ~15 s), **5.3 kHz** on **NVDLA** (`727,543` cells, 10,624 cycles in ~2 s), and **7.14 kHz** on **Gemmini** (`2,087,211` cells — 2.09M gates, 100,000 cycles in ~14 s).
+2. **Why toy benchmarks and full open-source RTL-to-GDS hide this speedup:**
+   - On small circuits (`<50k` nodes/cells) or deep serial chains (`epfl-hyp`, 24,801 logic levels), GPU launch/partition overhead dominates (`0.51×–0.61×`).
+   - On full end-to-end **Ariane133 RTL-to-GDS** (`170,682` stdcells + 132 macros), total post-floorplan wall time was **2,049.1 s (CPU)** vs. **2,030.4 s (GPU)** (**1.009×**) because **78%+ of ORFS remains CPU-only** (`CTS` 284 s, `GRT` 406–480 s, `DRT` 629–654 s, `OpenSTA` 217–229 s), and ORFS's `-routability_driven -timing_driven` placement (`3_3_place_gp`) runs CPU GRT/OpenSTA inside the placement loop (shrinking placement speedup from `11.6×` down to `1.15×`).
 
-| Experiment | CPU | GPU path | Speedup |
-|---|---:|---:|---:|
-| Icarus vs Jacquard Metal, 4,096 checked ROM reads, Apple M4 Pro | 0.043 s | 0.623 s | 0.068× |
-| Same verification, 65,536 checked ROM reads | 0.327 s | 7.426 s | 0.044× |
-| Verification through clean SKY130 GDS, changing only the simulator, M4 Pro | 28.42 s | 28.57 s | 0.995× |
-| Verification through SKY130 GDS, timing, DRC and LVS, changing OpenROAD placement, RunPod A40 | 36.732 s | 34.567 s | **1.063×** |
-| OpenROAD global placement, 18,883-component Nangate45 AES, RunPod A40 | 32.588 s | 3.942 s | **8.27×** |
-| Same AES process including loading inputs, legalization and placement checks | 44.394 s | 15.572 s | **2.85×** |
-| ABC vs CULS CUDA resynthesis, 16 × 8 ROM, RunPod A40 | 0.066 s | 0.785 s | 0.084× |
-| Same resynthesis, 1,024 × 32 ROM | 0.997 s | 1.289 s | 0.773× |
-| Same resynthesis, 4,096 × 32 ROM | 4.113 s | 4.931 s | 0.834× |
+---
 
-The larger AES RTL-to-GDS run used one matched pair. CPU placement took **575.27 s** from verification to GDS and CUDA placement took **576.42 s**. The main placement step took 29.20 and 27.34 seconds respectively. Detailed routing took 389.02 and 390.77 seconds, about 68% of elapsed time. Both generated the expected AES ciphertext and had zero detailed-router violations. Both missed the 0.82 ns setup constraint. A separate flat KLayout check took 66 seconds per layout and found four antenna violations with CPU placement and three with CUDA placement. This comparison ends at GDS and measures a different netlist and placement configuration from the isolated AES fixture. [Implementation samples, final layouts and KLayout results](results/a40-aes-gds/)
+## Which Tool Wins at Which Scale? (Best & Most Optimal Choices)
 
-In the cloud ROM flow, enabling CUDA placement saved 2.16 seconds in the median run, about 5.9%. All three pairs favored the GPU path. Both layouts passed 4,096 functional checks, met timing, and had zero KLayout DRC markers and matching LVS netlists. The final standard-cell area was 466.70 µm² in both modes. The largest time saving occurred later in the CPU router. Median detailed routing fell from 5.99 to 2.62 seconds, while the main placement step itself rose from 1.16 to 1.73 seconds. This distinction matters when applying the result to another design. [Six samples and per-stage logs](results/a40-sky130/)
+Choosing CPU vs. GPU is **strictly a function of design scale and workload type**:
 
-The GPU simulator took about 14.6 times as long to verify the small case. Most of the complete run was physical implementation. CPU full-flow samples ranged from 28.38 to 29.80 seconds and Metal-path samples from 27.52 to 29.91 seconds. The experiment resolves no whole-flow improvement from changing the simulator. Each run generated a GDS, agreed with the independent expected value on every checked edge, met setup and hold, and finished with zero routing DRC, Magic DRC, KLayout DRC, layout XOR, antenna-net and LVS errors. [Full samples](results/m4pro-sky130/) · [Long simulation](results/m4pro-sim-65536/) · [Layout preview](results/layout/rom.png)
+| Track / Stage | Small (`<50k` gates/cells) | Medium (`50k – 500k` gates/cells) | Large SoC (`500k – 5M+` gates/cells) | Most Optimal Choice |
+|---|---|---|---|---|
+| **Track 1: Functional Verification / Sim** | **Verilator 5.x (CPU, 1–4T)** — `6,954 kHz` on behavioral AES; beats GPU easily | **Verilator (CPU, 4–8T)** for behavioral RTL; **Jacquard / NVlabs GEM (CUDA)** for flattened gate-level netlists (`Rocket` 395k @ `20 kHz`) | **Jacquard CUDA / NVlabs GEM (GPU)** — `5.3–7.14 kHz` on `728k–2.09M` gate netlists; **RTLflow** for massively batched seeds | **Hybrid:** Verilator for behavioral RTL unit tests; **Jacquard CUDA / GEM** for gate-level SoCs & long/batched runs |
+| **Track 2: Logic Synthesis / AIG Opt** | **Modern Berkeley ABC `-O3` (CPU)** — `0.63 s` vs `1.03 s` GPU on 45k ROM | **Modern ABC (CPU)** on deep serial chains (`hyp`); **CULS (GPU)** starts winning on wide graphs above ~300k–500k nodes | **CULS (`gpuls` / `abcg`, CUDA)** — **12.56×** at 1.08M nodes, **23.67×** at 5.01M nodes, with fewer output AND nodes | **Yosys 0.71+ + Modern ABC** below ~300k nodes; **CULS (`sm_90`)** above ~500k wide AIG nodes |
+| **Track 3: Global Placement & STA** | **OpenROAD Kokkos CUDA** already wins **6.3×–7.9×** (`3.46 s` @ 19k AES, single-socket `t=1`) | **OpenROAD Kokkos CUDA** (**7.4×–11.6×** on 159k `Ariane133`, `5.62 s`); **DREAMPlace / Xplace 3.0** for fastest standalone analytical GP | **DREAMPlace / Xplace 3.0 / OpenROAD GPU** (`10×–30×+`) + **HeteroSTA / GCS-Timer** to keep STA on GPU | **OpenROAD `+GPU` (single-socket `t=1..4`)** for turnkey ORFS integration; **DREAMPlace / Xplace + HeteroSTA** for max-speed GPU inner loops |
+| **Track 4: Full RTL-to-GDS Signoff** | **Parallel CPU Workers** (`3.72×` on 4 cores in MiniROM) — run many small blocks concurrently | **CPU Multi-Core (`8–16T`) + GPU Placement** — routing (`DRT`) and `CTS` dominate (`~78%` CPU-only) | **Two-Tier Loop:** GPU inner loop (sim + GP + GPU STA) for fast iteration; **CPU server farm** for final `TritonRoute` + `KLayout DRC` + `Netgen LVS` | **GPU for inner-loop PPA & RL rollouts; Multi-core CPU farm for outer signoff** |
 
-Yosys AIG mapping and waveform preparation are included in the GPU simulation time. Both branches include waveform output and validation. Verilator also passed the short trace. On this workload building a fresh Verilated executable took a median 4.55 seconds before simulation. Reusing a compiled design, running independent stimuli in parallel or changing testbench semantics is a different workload. [Verilator samples](results/m4pro-verilator/)
+---
 
-For the larger AES placement test, both modes used the same OpenROAD binary and four CPU threads. An untimed CUDA profiler check recorded 15,124 kernel launches with GPU placement enabled and zero with it disabled. All timed placements legalized. CPU and GPU legalized half-perimeter wirelengths were 371,440.2 µm and 371,676.1 µm, a 0.064% increase. These measurements end before clock-tree synthesis and routing. [Raw logs and paired times](results/a40-aes-place/)
+## Recommended End-to-End Tool Stack to Install (Tracks 1–4)
 
-The CUDA logic optimizer produced a formally equivalent circuit in every trial. For the largest ROM, ABC reduced 45,476 input AND nodes to 42,740 and CULS to 42,078. The timing covers the optimization executable, input and output. Yosys front-end and equivalence-proof times are listed separately. CULS and ABC implement different resynthesis heuristics. There was concurrent OpenROAD build activity during portions of this exploratory sweep. [A40 timings, optimizer logs and equivalence checks](results/a40-logic/)
+Every core tool verified in this benchmark is packaged in [v2/Dockerfile](v2/Dockerfile) (`nvidia/cuda:12.4.1-devel-ubuntu22.04`). For a complete, production-ready GPU + CPU chip design & AI-agent RL environment, install:
 
-On the CPU SKY130 flow, median step times included 3.75 seconds for clock-tree synthesis, 2.96 seconds for detailed routing, 1.79 seconds for KLayout DRC, and 0.32 seconds for the main global-placement step. A second placement step before I/O placement took 0.32 seconds. Even removing both complete placement steps from a 28.42-second run would save about 2.2%, assuming downstream work stayed identical. [Per-stage measurements](results/m4pro-sky130/) · [Host and tool versions](results/environment.json)
+| Layer | Required Tools to Install | Role in End-to-End Flow | Included in `v2/Dockerfile`? |
+|---|---|---|---|
+| **Track 1: Simulation** | **Verilator `5.055+`** (via OSS CAD Suite), **Icarus Verilog `13`**, **Jacquard (`--features cuda`)**, **NVlabs GEM** | Behavioral RTL (CPU) + gate-level SoC & multi-million-gate CUDA simulation (set `NUM_BLOCKS = 2 × GPU SMs`, e.g. `264` on H100) | Yes |
+| **Track 2: Logic Synthesis** | **Yosys `0.71+`** (OSS CAD Suite), **Modern Berkeley ABC** (built from source `-O3 -march=native`), **CULS** (`CUDA sm_80/89/90`) | RTL elaboration & small-block synth (Yosys/ABC) + million-node wide AIG `resyn2` optimization (CULS) | Yes |
+| **Track 3: Placement & Timing** | **OpenROAD (`+GPU` Kokkos CUDA)** + CUPTI probe (`launch_count.so`); *Next-wave upgrades:* **DREAMPlace 4.x** / **Xplace 3.0** + **HeteroSTA** (`PKU-IDEA/Efficient-TDP-HeteroSTA`) | GPU analytical global placement (`ENABLE_GPU=1`, single-socket `OMP_PROC_BIND=close`, `t=1..4`) + GPU-resident timing to eliminate CPU OpenSTA stalls inside timing-driven placement | OpenROAD `+GPU` + CUPTI included; DREAMPlace/HeteroSTA optional add-ons |
+| **Track 4: Routing, Signoff & Orchestration** | **OpenROAD-flow-scripts (ORFS)** / **LibreLane**, **KLayout `0.30.5+`**, **Magic**, **Netgen**, **vLLM / SGLang** (for AI agent rollouts) | Full RTL-to-GDS signoff (`CTS`, `GRT`, `TritonRoute`, `OpenRCX`, `OpenSTA`, DRC, LVS) on multi-core CPU workers | ORFS + KLayout included |
 
-## What happens in MiniROM itself?
+### Quick Container Build
+```sh
+docker build --build-arg CUDA_ARCH=90 -t chip-flow-gpu-bench:v2 -f v2/Dockerfile .
+# Use CUDA_ARCH=89 for RTX 4090 / L40S, CUDA_ARCH=90 for H100 / H200
+```
 
-**Four CPU workers gave MiniROM a measured 3.72× throughput speedup.** Replaying all 65 prepared reference submissions took a median 12.59 seconds with one worker and 3.39 seconds with four on the M4 Pro. All 65 passed in each of six runs. The timer includes worker startup, isolated workspace copies, grading and collection. Reference-solution generation happens once before timing. [Batch measurements](results/m4pro-minirom-batch.json)
+---
 
-A serial replay of all 65 reference solutions at MiniROM commit 2204a1f solved **65/65** on the Homebrew toolchain. The grader took 13.15 seconds summed across cases, including 6.10 seconds in iverilog, 4.07 seconds in vvp, and 1.42 seconds in Yosys/ABC. Generating model answers, staging the fixtures and training are outside those timers. On the separate Nix EDA toolchain, two area-optimization reference cases missed the grader's solve condition (63/65). Tool versions affect grading as well as runtime. The grader launched 318 Icarus compilations, 318 vvp simulations, 48 Python subprocesses and 10 Yosys processes. The published replay contains only timings, split names and pass/fail outcomes. [Homebrew replay](results/m4pro-minirom-homebrew.json) · [Nix replay](results/m4pro-minirom.json)
+## Detailed v2 Measurements (NVIDIA H100 80GB HBM3 vs. Intel Xeon Platinum 8470)
 
-## Tool coverage
+### Track 2: Million-Node Logic Synthesis (CULS `sm_90` vs. Modern Berkeley ABC `-O3`)
 
-| Workflow stage | Tools and evidence |
-|---|---|
-| Functional verification | Icarus/vvp and Verilator on CPU, Jacquard on Apple Metal. Static, cycle-checked waveforms make the simulation cross-check reproducible. GEM and RTLflow offer CUDA simulation for other workloads. [GEM](https://github.com/NVlabs/GEM) · [RTLflow](https://github.com/dian-lun-lin/RTLflow) |
-| Logic synthesis and optimization | Yosys/ABC performs synthesis. CULS accelerates selected AIG operations with CUDA. Each standalone optimization is checked with ABC CEC. [CULS](https://github.com/cuhk-eda/CULS) |
-| Floorplan, placement, CTS and routing | LibreLane and ORFS drive OpenROAD. The native CUDA experiment toggles the Kokkos global placer in the same binary. Detailed placement, CTS and routing retain their normal implementations. DREAMPlace and Xplace are additional research placers. [OpenROAD GPU build](https://github.com/The-OpenROAD-Project/OpenROAD/blob/93e80ffb10e39dc3ab0a8aca889c84f5a0ba8e3b/docs/user/Bazel.md) · [DREAMPlace](https://github.com/limbo018/DREAMPlace) · [Xplace](https://github.com/cuhk-eda/Xplace) |
-| Extraction, timing and physical checks | SKY130 supplies process and library data. The Mac flow runs OpenRCX, OpenSTA, Magic, KLayout and Netgen. The raw per-step records include extraction, STA, stream-out, DRC and LVS. OpenDRC targets selected layout rules. The current public OpenDRC CLI reads the GDS and exits. Timing that command would measure file import. A full-deck GPU DRC/extraction comparison remains unmeasured. [CLI source](https://github.com/opendrc/opendrc/blob/main/odrc/main.cpp) [OpenDRC paper](https://ieeexplore.ieee.org/abstract/document/10247734) |
-| Model generation and training | vLLM and TRL can move rollout generation and training onto accelerators. Hosted API latency, model tokens per second and training steps are outside this RTL-to-layout comparison. [TRL and vLLM](https://huggingface.co/learn/cookbook/grpo_vllm_online_training) |
+Both arms ran `resyn2` on identical AIGER inputs in clean isolation (3 alternating pairs per design, median reported).
 
-These runs cover open SKY130 implementation, academic Nangate45 AES designs and logic-level benchmarks. A process-specific N20 claim would require an authorized N20 PDK, target design, constraints and checks.
+| Benchmark | Input AND Nodes | Topology | Modern ABC `-O3` (CPU) | H100 CULS (`sm_90`) | GPU Speedup | Output AND Nodes (CPU vs. GPU) |
+|---|---:|---|---:|---:|---:|---|
+| `rom-45k` (pilot anchor) | 48,705 | Shallow ROM | 0.634 s | 1.034 s | 0.61× | 27,164 vs. 26,044 |
+| `epfl-hyp-214k` | 214,335 | 24,801 serial levels | 26.237 s | 51.233 s | 0.51× | 211,330 vs. 211,741 |
+| **`wide-mult-1.08m`** | **1,082,480** | Wide MAC array (depth 274) | **59.573 s** | **4.742 s** | **12.56×** | 982,240 vs. **974,600** |
+| **`wide-mult-5.01m`** | **5,006,470** | Wide MAC array (depth 274) | **299.273 s** | **12.644 s** | **23.67×** | 4,542,860 vs. **4,508,218** |
+
+Raw logs & equivalence proofs: [v2/results/track2-logic/](v2/results/track2-logic/)
+
+---
+
+### Track 3: Large-Scale Global Placement (OpenROAD Kokkos CUDA vs. CPU `1..16T`)
+
+Same OpenROAD `+GPU` binary (`93e80ffb`), toggling `ENABLE_GPU=0/1`, single-socket `OMP_PROC_BIND=close`, verified with CUPTI kernel launch counts and `check_placement` legalization.
+
+#### Ariane133 (64-bit RISC-V CPU — 159,034 movable cells + 132 SRAM macros)
+CUPTI probe: **0** CUDA kernel launches (CPU) vs. **15,004** CUDA kernel launches (GPU).
+
+| Mode & Threads | Global Placement (`s`) | Total Process Wall (`s`) | Legalized HPWL (`µm`) | GPU Speedup (GP) |
+|---|---:|---:|---:|---:|
+| CPU — 1 thread | 65.19 s | 69.54 s | 4,522,398 | **11.60×** |
+| CPU — 4 threads | 60.25 s | 64.65 s | 4,522,398 | **10.72×** |
+| CPU — 8 threads | 49.75 s | 54.45 s | 4,522,398 | **8.85×** |
+| CPU — 16 threads | 41.58 s | 46.04 s | 4,522,398 | **7.40×** |
+| **H100 Kokkos CUDA (`t=4`)** | **5.62 s** | **10.83 s** | **4,522,334** (-0.001%) | **1.00× (ref)** |
+
+#### AES-128 Anchor (18,883 movable cells)
+- CPU: `21.91 s` (1T) / `26.78 s` (4T) / `25.69 s` (8T) / `27.25 s` (16T)
+- H100 Kokkos CUDA: **`3.46 s`** (`t=1`, **6.33× vs. 1T / 7.87× vs. 16T**); spreading 16 OpenMP threads across dual Xeon sockets (`OMP_PROC_BIND=spread`) degraded GPU `InitialPlace` glue to `8.56 s` — proper single-socket pinning (`t=1..4`, `OMP_PROC_BIND=close`) is essential.
+
+Raw logs & samples: [v2/results/track3-placement/](v2/results/track3-placement/) · [v2/results/track3-placement-ariane/](v2/results/track3-placement-ariane/)
+
+---
+
+### Track 1: Real Full-SoC Gate-Level Simulation (Jacquard CUDA H100) vs. Behavioral Verilator
+
+#### A. Real Gate-Level SoC Netlists on H100 CUDA (`264` blocks = 2× 132 SMs)
+| SoC Design | Gate-Level Cells | Simulated Cycles | Steady-State GPU Sim Time | Steady-State Throughput | One-Time Partitioning |
+|---|---:|---:|---:|---:|---:|
+| **RocketChip** (RV64GC Core) | 394,650 | 298,766 | ~15 s | **~20.0 kHz** | ~55 s |
+| **NVDLA** (NVIDIA DL Accelerator) | 727,543 | 10,624 | ~2 s | **~5.3 kHz** | ~161 s |
+| **Gemmini** (Systolic Array AI Accel.) | **2,087,211** | 100,000 | ~14 s | **~7.14 kHz** | ~360 s |
+
+#### B. Behavioral Word-Level RTL (`AES 1× / 8× / 32×`, 10,000 cycles) — Verilator 5.055 vs. Jacquard CUDA
+| Design | Verilator 1T | Verilator 4T | Verilator 8T | Verilator 16T | Jacquard CUDA (4,096 cyc, incl. VCD/part.) |
+|---|---:|---:|---:|---:|---:|
+| `aes-1x` (~15k cells) | **0.0014 s (`6,954 kHz`)** | 0.0038 s (`2,666 kHz`) | 0.0055 s (`1,823 kHz`) | 0.0048 s (`2,071 kHz`) | 1.40 s (+2.88 s synth) |
+| `aes-8x` (~120k cells) | **0.0032 s (`3,102 kHz`)** | 0.0046 s (`2,165 kHz`) | 0.0064 s (`1,556 kHz`) | 0.0070 s (`1,427 kHz`) | 1.79 s (+11.35 s synth) |
+| `aes-32x` (~480k cells) | 0.0184 s (`544 kHz`) | 0.0166 s (`604 kHz`) | **0.0161 s (`621 kHz`)** | 0.0620 s (`161 kHz`) | 9.62 s (+37.49 s synth) |
+
+Raw logs & samples: [v2/results/track1-sim/](v2/results/track1-sim/)
+
+---
+
+### Track 4: End-to-End Ariane133 RTL-to-GDS (Amdahl's Law Reality Check)
+
+Starting from the identical `2_floorplan.odb` checkpoint (`170,682` final stdcells, `132` SRAM macros, `16` CPU threads):
+
+| ORFS Stage | CPU (16T) | H100 GPU (16T) | Speedup | Notes |
+|---|---:|---:|---:|---|
+| `3_1_place_gp_skip_io` | 20.31 s | **5.29 s** | **3.84×** | Pure analytical GP on GPU |
+| `3_3_place_gp` (`-routability/timing`) | 272.49 s | 237.21 s | 1.15× | Dominated by CPU OpenSTA + GRT inside loop |
+| `3_4_place_resized` + `3_5_place_dp` | 157.55 s | 153.67 s | 1.03× | CPU-only |
+| `4_1_cts` | 283.61 s | 283.33 s | 1.00× | CPU-only |
+| `5_1_grt` | 406.47 s | 480.33 s | 0.85× | CPU-only |
+| `5_2_route` (detailed routing) | 654.29 s | 628.77 s | 1.04× | CPU-only (31% of post-FP wall time) |
+| `6_report` + GDS merge/fill | 245.12 s | 232.54 s | 1.05× | CPU-only |
+| **Total (post-floorplan → GDS)** | **2,049.09 s** | **2,030.42 s** | **1.009×** | GPU WNS `-0.362 ns` vs. CPU `-0.378 ns` |
+
+### Architectural Takeaway for AI-Agent / RL Chip Design
+Because CPU routing, CTS, and OpenSTA dominate open-source signoff (`~78%` of wall time), the optimal RL / agentic chip-design architecture is a **two-tier loop**:
+1. **GPU-resident inner RL loop (seconds per rollout):** Batched CUDA simulation (`Jacquard`/`GEM`) + GPU analytical placement (`OpenROAD GPU`/`DREAMPlace`/`Xplace`) + GPU timing (`HeteroSTA`) for fast, real physical PPA rewards.
+2. **Multi-core CPU outer signoff farm:** Promote only top-K RL candidates to full CPU `TritonRoute` + `KLayout DRC` + `Netgen LVS`.
