@@ -1,0 +1,192 @@
+{
+  "mode": "cpu",
+  "pair": 1,
+  "wall_s": 575.2658944129944,
+  "started_unix": 1796646214.445521,
+  "gds_written_unix": 1796646789.7114155,
+  "gds_sha256": "761593f738dae31d2e47c2cbb188e84bdcf423809a8f281c86ee5abb5db4df71",
+  "known_answer_passed": true,
+  "stage": {
+    "1_1_yosys_canonicalize": {
+      "s": 0.3,
+      "peak_kib": 26884
+    },
+    "1_2_yosys": {
+      "s": 41.81,
+      "peak_kib": 110584
+    },
+    "1_synth": {
+      "s": 0.61,
+      "peak_kib": 140764
+    },
+    "2_1_floorplan": {
+      "s": 27.43,
+      "peak_kib": 173816
+    },
+    "2_2_floorplan_macro": {
+      "s": 0.43,
+      "peak_kib": 123084
+    },
+    "2_3_floorplan_tapcell": {
+      "s": 0.4,
+      "peak_kib": 122324
+    },
+    "2_4_floorplan_pdn": {
+      "s": 0.46,
+      "peak_kib": 134612
+    },
+    "3_1_place_gp_skip_io": {
+      "s": 0.41,
+      "peak_kib": 121552
+    },
+    "3_2_place_iop": {
+      "s": 0.3,
+      "peak_kib": 93180
+    },
+    "3_3_place_gp": {
+      "s": 29.2,
+      "peak_kib": 393208
+    },
+    "3_4_place_resized": {
+      "s": 8.9,
+      "peak_kib": 316000
+    },
+    "3_5_place_dp": {
+      "s": 13.5,
+      "peak_kib": 293356
+    },
+    "4_1_cts": {
+      "s": 11.21,
+      "peak_kib": 333344
+    },
+    "5_1_grt": {
+      "s": 23.42,
+      "peak_kib": 320420
+    },
+    "5_2_route": {
+      "s": 389.02,
+      "peak_kib": 972584
+    },
+    "5_3_fillcell": {
+      "s": 0.6,
+      "peak_kib": 179104
+    },
+    "6_1_fill": {
+      "s": 0.47,
+      "peak_kib": 149204
+    },
+    "6_1_merge": {
+      "s": 1.09,
+      "peak_kib": 154356
+    },
+    "6_report": {
+      "s": 15.49,
+      "peak_kib": 463400
+    },
+    "write_binary_libs": {
+      "s": 0.33,
+      "peak_kib": 93908
+    }
+  },
+  "finish": {
+    "finish__design_powergrid__voltage__worst__net:VDD__corner:default": 1.0877,
+    "finish__design_powergrid__voltage__average__net:VDD__corner:default": 1.09395,
+    "finish__design_powergrid__drop__average__net:VDD__corner:default": 0.00605459,
+    "finish__design_powergrid__drop__worst__net:VDD__corner:default": 0.012303,
+    "finish__design_powergrid__voltage__worst__net:VSS__corner:default": 0.0113243,
+    "finish__design_powergrid__voltage__average__net:VSS__corner:default": 0.00528189,
+    "finish__design_powergrid__drop__average__net:VSS__corner:default": 0.00528189,
+    "finish__design_powergrid__drop__worst__net:VSS__corner:default": 0.0113243,
+    "finish__design__instance__count__class:fill_cell": 16988,
+    "finish__design__instance__area__class:fill_cell": 33692.1,
+    "finish__design__instance__count__class:tap_cell": 411,
+    "finish__design__instance__area__class:tap_cell": 109.326,
+    "finish__design__instance__count__class:clock_buffer": 130,
+    "finish__design__instance__area__class:clock_buffer": 160.664,
+    "finish__design__instance__count__class:timing_repair_buffer": 2900,
+    "finish__design__instance__area__class:timing_repair_buffer": 2975.21,
+    "finish__design__instance__count__class:inverter": 82,
+    "finish__design__instance__area__class:inverter": 55.594,
+    "finish__design__instance__count__class:clock_inverter": 63,
+    "finish__design__instance__area__class:clock_inverter": 52.136,
+    "finish__design__instance__count__class:sequential_cell": 562,
+    "finish__design__instance__area__class:sequential_cell": 2541.36,
+    "finish__design__instance__count__class:multi_input_combinational_cell": 10896,
+    "finish__design__instance__area__class:multi_input_combinational_cell": 13198.7,
+    "finish__design__instance__count": 32032,
+    "finish__design__instance__area": 19092.9,
+    "finish__timing__setup__tns": -0.0422016,
+    "finish__timing__hold__tns": 0,
+    "finish__timing__setup__ws": -0.00822797,
+    "finish__timing__hold__ws": 0.104092,
+    "finish__timing__fmax__clock:clk": 1207400000.0,
+    "finish__timing__fmax": 1207400000.0,
+    "finish__clock__skew__setup": 0.0128643,
+    "finish__clock__skew__hold": 0.0128643,
+    "finish__timing__drv__max_slew_limit": 0.452016,
+    "finish__timing__drv__max_slew": 0,
+    "finish__timing__drv__max_cap_limit": 0.225154,
+    "finish__timing__drv__max_cap": 0,
+    "finish__timing__drv__max_fanout_limit": 0,
+    "finish__timing__drv__max_fanout": 0,
+    "finish__timing__drv__setup_violation_count": 13,
+    "finish__timing__drv__hold_violation_count": 0,
+    "finish__power__internal__total": 0.0224689,
+    "finish__power__switching__total": 0.0242209,
+    "finish__power__leakage__total": 0.000479588,
+    "finish__power__total": 0.0471694,
+    "finish__design__io": 390,
+    "finish__design__nets": 15374,
+    "finish__design__die__area": 62612.4,
+    "finish__design__core__area": 52785,
+    "finish__design__instance__count__stdcell": 15044,
+    "finish__design__instance__area__stdcell": 19092.9,
+    "finish__design__instance__count__macros": 0,
+    "finish__design__instance__area__macros": 0,
+    "finish__design__instance__count__padcells": 0,
+    "finish__design__instance__area__padcells": 0,
+    "finish__design__instance__count__cover": 0,
+    "finish__design__instance__area__cover": 0,
+    "finish__design__instance__utilization": 0.361711,
+    "finish__design__instance__utilization__stdcell": 0.361711,
+    "finish__design__rows": 164,
+    "finish__design__rows:FreePDK45_38x28_10R_NP_162NW_34O": 164,
+    "finish__design__sites": 198440,
+    "finish__design__sites:FreePDK45_38x28_10R_NP_162NW_34O": 198440,
+    "finish__flow__warnings__count": 2,
+    "finish__flow__errors__count": 0,
+    "finish__flow__warnings__count:ORD-0012": 1,
+    "finish__flow__warnings__count:STA-0450": 1,
+    "finish__flow__warnings__type_count": 2
+  },
+  "route": {
+    "detailedroute__route__net": 15372,
+    "detailedroute__route__net__special": 2,
+    "detailedroute__route__drc_errors__iter:0": 7651,
+    "detailedroute__route__wirelength__iter:0": 225163,
+    "detailedroute__route__drc_errors__iter:1": 3600,
+    "detailedroute__route__wirelength__iter:1": 222879,
+    "detailedroute__route__drc_errors__iter:2": 3223,
+    "detailedroute__route__wirelength__iter:2": 222271,
+    "detailedroute__route__drc_errors__iter:3": 215,
+    "detailedroute__route__wirelength__iter:3": 222112,
+    "detailedroute__route__drc_errors__iter:4": 2,
+    "detailedroute__route__wirelength__iter:4": 222103,
+    "detailedroute__route__drc_errors__iter:5": 0,
+    "detailedroute__route__wirelength__iter:5": 222102,
+    "detailedroute__route__drc_errors": 0,
+    "detailedroute__route__wirelength": 222102,
+    "detailedroute__route__vias": 121199,
+    "detailedroute__route__vias__singlecut": 121199,
+    "detailedroute__route__vias__multicut": 0,
+    "detailedroute__antenna_diodes_count": 0,
+    "detailedroute__antenna__violating__nets": 0,
+    "detailedroute__antenna__violating__pins": 0,
+    "detailedroute__flow__warnings__count": 3,
+    "detailedroute__flow__errors__count": 0,
+    "detailedroute__flow__warnings__count:GRT-0246": 1,
+    "detailedroute__flow__warnings__count:ORD-0012": 1,
+    "detailedroute__flow__warnings__count:STA-0450": 1,
+    "detailedroute__flow__warnings__type_count": 3
+  }
+}

@@ -1,0 +1,7 @@
+Reading /tmp/full-aes/work/1-cpu/results/nangate45/aes/base/6_final.gds ..
+    0.3s FEOL checks
+   20.6s BEOL checks
+   55.4s Off-grid checks
+   55.4s ANTENNA checks
+   65.9s Writing report database: /tmp/flat-cpu/markers.lyrdb ..
+   65.9s Total violations: 4

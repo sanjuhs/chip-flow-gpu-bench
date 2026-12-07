@@ -11,7 +11,10 @@
     "verilator": "5.044",
     "klayout": "0.30.7",
     "jacquard": "0.3.0, Metal, 1 partition block",
-    "minirom_homebrew": {"iverilog": "13.0 stable", "yosys": "0.68+post c12172fbae8af5e20f6fb52e3d4e92d56ed587b6"}
+    "minirom_homebrew": {
+      "iverilog": "13.0 stable",
+      "yosys": "0.68+post c12172fbae8af5e20f6fb52e3d4e92d56ed587b6"
+    }
   },
   "runpod": {
     "gpu": "NVIDIA A40, 46068 MiB",
@@ -31,6 +34,7 @@
     "openroad_entrypoint_sha256": "f7f66d83c22bd5425d9428f00cc96afef02ddc774debc688da1001363c60a96e",
     "orfs": "5d5989f675a395269150ddaa589afc99b3d52696",
     "orfs_yosys": "0.71+211 bc7e35f27",
-    "orfs_threads": 4
+    "orfs_threads": 4,
+    "klayout": "0.30.5 (Python wheel)"
   }
 }

@@ -1,0 +1,7 @@
+Reading /tmp/full-aes-gpu/work/1-gpu/results/nangate45/aes/base/6_final.gds ..
+    0.3s FEOL checks
+   21.0s BEOL checks
+   55.3s Off-grid checks
+   55.3s ANTENNA checks
+   66.0s Writing report database: /tmp/flat-gpu/markers.lyrdb ..
+   66.0s Total violations: 3

@@ -1,0 +1,15 @@
+{
+  "resource": "1 NVIDIA A40 with 50 GB ephemeral container disk",
+  "rate_usd_per_hour": 0.59,
+  "provider_started_utc": "2026-12-07T12:07:17.308Z",
+  "termination_confirmed_utc": "2026-12-07T12:54:50.524961+00:00",
+  "elapsed_s": 2853.22,
+  "estimated_compute_usd": 0.46761,
+  "estimated_storage_usd": 0.0055,
+  "estimated_total_usd": 0.47311,
+  "estimate_basis": "Provider start time to deletion, USD 0.10 per GB per 30-day month for container disk.",
+  "storage_pricing_source": "https://docs.runpod.io/pods/pricing",
+  "deletion_check_http_status": 404,
+  "provider_billing_record_count": 0,
+  "provider_billed_totals_usd": null
+}

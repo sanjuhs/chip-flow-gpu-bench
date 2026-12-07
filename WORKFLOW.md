@@ -49,18 +49,35 @@ gcc -shared -fPIC -O2 -I/usr/local/cuda/include scripts/launch_count.c \
 export OR="$TOOLS/road/bazel-bin/openroad/openroad"
 python3 scripts/placement.py "$OR" "$TOOLS/road" "$TOOLS/launch_count.so" .work/my-aes
 python3 scripts/orfs_flow.py "$TOOLS" "$OR" .work/my-sky130
-python3 scripts/orfs_flow.py "$TOOLS" "$OR" .work/my-aes-flow --design aes --pairs 1
+python3 scripts/orfs_flow.py "$TOOLS" "$OR" .work/my-aes-flow --design aes --pairs 1 --gds-only
+for mode in cpu gpu; do
+  run=".work/my-aes-flow/work/1-$mode"
+  python3 scripts/gds_record.py "$run" ".work/my-aes-flow/gds-$mode.json"
+  "$TOOLS/venv/bin/python" scripts/flat_deck.py "$TOOLS/orfs/flow" \
+    "$run/results/nangate45/aes/base/6_final.gds" ".work/my-aes-flow/drc-$mode"
+done
 ```
 
 The CULS test generates a combinational ROM read function, writes a binary AIG with Yosys, then runs stock ABC's resyn2 sequence or CULS's resyn2 implementation. Those implementations use different rewriting heuristics. Each sample includes process startup, reading the graph, optimization, and writing an output. A separate ABC combinational equivalence proof checks each optimized graph against the same input. The stock CPU comparison on Ubuntu 22.04 used Berkeley ABC package 1.01+20211229git48498af+dfsg-2. The raw data includes proof time and output AND-node count. Neither quantity measures routed silicon area.
 
-The larger placement fixture comes from OpenROAD's upstream Nangate45 AES regression. The harness runs an untimed CUPTI probe in both modes, then uses fresh OpenROAD processes for timed runs. It times global placement inside Tcl and independently measures wall time including input loading and legalization. Each run calls check_placement. The ROM physical-flow harness toggles ENABLE_GPU for every OpenROAD process in ORFS and runs Icarus verification and make all drc lvs in a new directory. Both arms keep the same Yosys, routing and verification tools. The optional Nangate45 AES flow begins with an Icarus AES-128 known-answer check and ends with the platform KLayout DRC deck. That ORFS platform has no configured LVS deck. Its RTL synthesis produces a different netlist from the pre-floorplanned AES placement regression. The two SKY130 flows use their own explicitly recorded timing and floorplan settings. Compare modes within a flow.
+The larger placement fixture comes from OpenROAD's upstream Nangate45 AES regression. The harness runs an untimed CUPTI probe in both modes, then uses fresh OpenROAD processes for timed runs. It times global placement inside Tcl and independently measures wall time including input loading and legalization. Each run calls check_placement. The ROM physical-flow harness toggles ENABLE_GPU for every OpenROAD process in ORFS and runs Icarus verification and make all drc lvs in a new directory. Both arms keep the same Yosys, routing and verification tools. The larger Nangate45 AES flow begins with an Icarus AES-128 known-answer check and streams out a routed GDS. Both arms use the upstream 0.82 ns constraint. The reported time starts at creation of the Icarus log and ends at the final GDS write, using the same Linux filesystem clock. `gds_record.py` retains each timed implementation step and its peak CPU memory. KLayout 0.30.5 then runs the same pinned FreePDK45 Python deck on both GDS files in flat mode. The harness changes only the deck's execution mode and saves the original deck hash, checked GDS hash, wall time and every marker. These DRC times are separate from the GDS time. The initial CPU deep-mode deck run was stopped after 361 seconds in the FEOL checks. A Mac cross-check on the same GDS was stopped after 615 seconds in deep mode. The Mac flat-mode check completed in 34.26 seconds with four antenna markers. That ORFS platform has no configured LVS deck. Its RTL synthesis produces a different netlist from the pre-floorplanned AES placement regression. The two SKY130 flows use their own explicitly recorded timing and floorplan settings. Compare modes within a flow.
+
+To rerun just the AES physical checks, download the two GDS files from the layouts directory and decompress them. This needs the pinned ORFS Python runner, its rule deck and the KLayout wheel. The checker runs on CPU. On an existing checkout with `setup_orfs.sh` completed, no OpenROAD compilation or GPU rental is needed for this step.
+
+```sh
+mkdir -p .work/aes-layouts
+for mode in cpu gpu; do
+  gzip -dc "results/a40-aes-gds/layouts/1-$mode.gds.gz" > ".work/aes-layouts/$mode.gds"
+  "$TOOLS/venv/bin/python" scripts/flat_deck.py "$TOOLS/orfs/flow" \
+    ".work/aes-layouts/$mode.gds" ".work/aes-layouts/check-$mode"
+done
+```
 
 ## Interpreting speedups
 
-Speedup is the median CPU elapsed time divided by the median GPU-path elapsed time. Values above one favor the GPU. Three alternating pairs provide a pilot estimate. Compare the raw range and paired differences before interpreting small changes. For a stage consuming fraction f of total CPU time, a stage speedup s implies a best-case whole-flow factor of 1/(1−f+f/s) if other work stays constant. A changed placement can change downstream routing time and quality, so the measured full-flow wall times are the primary comparison.
+Speedup is the median CPU elapsed time divided by the median GPU-path elapsed time. Values above one favor the GPU. The ROM and isolated stage comparisons use three alternating pairs. The larger AES implementation uses one CPU/GPU pair to limit rental cost. Compare the raw range and paired differences before interpreting small changes. For a stage consuming fraction f of total CPU time, a stage speedup s implies a best-case whole-flow factor of 1/(1−f+f/s) if other work stays constant. A changed placement can change downstream routing time and quality, so the measured full-flow wall times are the primary comparison.
 
-Run `python3 scripts/summary.py` from the public checkout to recompute the published medians and ranges.
+Run `python3 scripts/summary.py` from the public checkout to recompute the published medians and ranges. Run `python3 scripts/plot_stages.py` with Matplotlib installed to rebuild the timing figure.
 
 ### Launch and cleanup
 

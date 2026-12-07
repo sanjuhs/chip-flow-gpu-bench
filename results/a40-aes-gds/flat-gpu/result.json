@@ -1,0 +1,12 @@
+{
+  "mode": "flat",
+  "wall_s": 66.22563957492821,
+  "gds_sha256": "941bfb6d4a070eef761ce0bae9352174d6914d66c5c4dfd6fa63810725cbf29c",
+  "deck_sha256": "5726891d685002a24c3dbb01f7be73abc4553238b30fe100648c3dd31a874b51",
+  "markers": 3,
+  "rules": {
+    "METAL4_ANTENNA": 1,
+    "METAL5_ANTENNA": 1,
+    "METAL6_ANTENNA": 1
+  }
+}

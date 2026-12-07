@@ -43,9 +43,9 @@ if __name__ == "__main__":
         rows = json.loads(p.read_text())
         show("A40 AES global placement", rows, "placement_s")
         show("A40 AES load, placement and legalization", rows, "wall_s")
-    for folder in ("a40-sky130", "a40-aes-flow"):
-        if rows := files(folder):
-            if all(r["quality_passed"] for r in rows):
-                show(folder,rows,"wall_s",arm="gpu")
-            else:
-                print(f"\n{folder} has failed quality checks. See its raw measurements.")
+    if rows := files("a40-sky130"):
+        if not all(r["quality_passed"] for r in rows):
+            raise ValueError("a40-sky130 has failed physical checks")
+        show("A40 SKY130 ROM through timing, DRC and LVS", rows, "wall_s", arm="gpu")
+    if rows := files("a40-aes-gds"):
+        show("A40 Nangate45 AES verification to GDS (quality reported separately)", rows, "wall_s")

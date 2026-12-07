@@ -1,0 +1,10 @@
+Reading cpu.gds ..
+    0.1s FEOL checks
+   11.5s BEOL checks
+   29.0s Off-grid checks
+   29.0s ANTENNA checks
+   34.1s Writing report database: cpu-flat.lyrdb ..
+   34.1s Total violations: 4
+real 34.26
+user 33.50
+sys 0.33

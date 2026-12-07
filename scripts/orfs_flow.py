@@ -14,6 +14,8 @@ p.add_argument("tools", type=Path, help="directory populated by setup_orfs.sh")
 p.add_argument("openroad", type=Path, help="GPU-enabled executable, same one for both arms")
 p.add_argument("out", type=Path)
 p.add_argument("--design", choices=["rom", "aes"], default="rom")
+p.add_argument("--gds-only", action="store_true", help="finish at GDS and report timing; run layout checks separately")
+p.add_argument("--modes", choices=["cpu", "gpu"], nargs="+", default=["cpu", "gpu"])
 p.add_argument("--pairs", type=int, default=3)
 a = p.parse_args()
 a.out.mkdir(parents=True)
@@ -23,14 +25,20 @@ platform = "nangate45" if aes else "sky130hd"
 config = tools/"orfs/flow/designs/nangate45/aes/config.mk" if aes else ROOT/"design/orfs.mk"
 src = tools/"orfs/flow/designs/src/aes"
 for pair in range(1, a.pairs+1):
-    for gpu in ((0, 1) if pair % 2 else (1, 0)):
+    for mode in (a.modes if pair % 2 else reversed(a.modes)):
+        gpu = int(mode == "gpu")
         label = f"{pair}-{'gpu' if gpu else 'cpu'}"
         work = a.out.resolve() / "work" / label
         work.mkdir(parents=True)
         wrapper = work / "openroad"
         wrapper.write_text(f'#!/bin/sh\nENABLE_GPU={gpu} exec {shlex.quote(str(a.openroad.resolve()))} "$@"\n')
         wrapper.chmod(0o755)
-        cmd = ["make", "-j1", "-C", str(tools/"orfs/flow"), "all", "drc", *([] if aes else ["lvs"]),
+        targets = ["all"]
+        if not a.gds_only:
+            targets.append("drc")
+            if not aes:
+                targets.append("lvs")
+        cmd = ["make", "-j1", "-C", str(tools/"orfs/flow"), *targets,
                "NUM_CORES=4", f"DESIGN_CONFIG={config}", f"WORK_HOME={work}",
                f"OPENROAD_EXE={wrapper}", f"YOSYS_EXE={tools}/oss-cad-suite/bin/yosys",
                f"PYTHON_EXE={tools}/venv/bin/python"]
@@ -58,11 +66,12 @@ for pair in range(1, a.pairs+1):
         if not (output/"6_final.gds").stat().st_size:
             raise ValueError("missing final layout")
         metrics = json.loads((logs/"6_report.json").read_text())
-        drc = len(ET.parse(reports/"6_drc.lyrdb").findall(".//items/item"))
-        lvs = None if aes else "Congratulations! Netlists match." in (logs/"6_lvs.log").read_text()
+        drc = None if a.gds_only else len(ET.parse(reports/"6_drc.lyrdb").findall(".//items/item"))
+        lvs = None if aes or a.gds_only else "Congratulations! Netlists match." in (logs/"6_lvs.log").read_text()
         quality = (drc == 0 and (aes or lvs) and metrics["finish__timing__setup__ws"] >= 0
                    and metrics["finish__timing__hold__ws"] >= 0)
-        record = dict(pair=pair, gpu=gpu, wall_s=wall, verification_s=verify, samples_sha256=trace,
-                      drc_errors=drc, lvs_match=lvs, quality_passed=quality, metrics=metrics)
+        record = dict(pair=pair, gpu=gpu, wall_s=wall, boundary="gds" if a.gds_only else "physical checks",
+                      verification_s=verify, samples_sha256=trace,
+                      drc_errors=drc, lvs_match=lvs, quality_passed=None if a.gds_only else quality, metrics=metrics)
         (a.out/(label+".json")).write_text(json.dumps(record, indent=2)+"\n")
         print(label, wall, quality, flush=True)
