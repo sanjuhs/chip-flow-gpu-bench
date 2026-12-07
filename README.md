@@ -29,7 +29,9 @@ On the CPU SKY130 flow, median step times included 3.75 seconds for clock-tree s
 
 ## What happens in MiniROM itself?
 
-A serial replay of all 65 reference solutions at MiniROM commit 2204a1f solved **65/65** on the Homebrew toolchain. The grader took 13.15 seconds summed across cases, including 6.10 seconds in iverilog, 4.07 seconds in vvp, and 1.42 seconds in Yosys/ABC. Generating model answers, staging the fixtures and training are outside those timers. On the separate Nix EDA toolchain, two area-optimization reference cases missed the grader's solve condition (63/65). Tool versions affect grading as well as runtime. The published replay contains only timings, split names and pass/fail outcomes. [Homebrew replay](results/m4pro-minirom-homebrew.json) · [Nix replay](results/m4pro-minirom.json)
+**Four CPU workers gave MiniROM a measured 3.72× throughput speedup.** Replaying all 65 prepared reference submissions took a median 12.59 seconds with one worker and 3.39 seconds with four on the M4 Pro. All 65 passed in each of six runs. The timer includes worker startup, isolated workspace copies, grading and collection. Reference-solution generation happens once before timing. [Batch measurements](results/m4pro-minirom-batch.json)
+
+A serial replay of all 65 reference solutions at MiniROM commit 2204a1f solved **65/65** on the Homebrew toolchain. The grader took 13.15 seconds summed across cases, including 6.10 seconds in iverilog, 4.07 seconds in vvp, and 1.42 seconds in Yosys/ABC. Generating model answers, staging the fixtures and training are outside those timers. On the separate Nix EDA toolchain, two area-optimization reference cases missed the grader's solve condition (63/65). Tool versions affect grading as well as runtime. The grader launched 318 Icarus compilations, 318 vvp simulations, 48 Python subprocesses and 10 Yosys processes. The published replay contains only timings, split names and pass/fail outcomes. [Homebrew replay](results/m4pro-minirom-homebrew.json) · [Nix replay](results/m4pro-minirom.json)
 
 ## Tool coverage
 

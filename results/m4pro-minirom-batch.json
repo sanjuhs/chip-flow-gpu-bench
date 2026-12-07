@@ -1,0 +1,47 @@
+{
+  "commit": "2204a1ffbf03214a7e4b9cfe255806ba014f1d5a",
+  "samples": [
+    {
+      "pair": 1,
+      "workers": 1,
+      "wall_s": 12.112734041991644,
+      "solved": 65,
+      "cases": 65
+    },
+    {
+      "pair": 1,
+      "workers": 4,
+      "wall_s": 3.3715513329952955,
+      "solved": 65,
+      "cases": 65
+    },
+    {
+      "pair": 2,
+      "workers": 4,
+      "wall_s": 3.412247834028676,
+      "solved": 65,
+      "cases": 65
+    },
+    {
+      "pair": 2,
+      "workers": 1,
+      "wall_s": 12.745482207974419,
+      "solved": 65,
+      "cases": 65
+    },
+    {
+      "pair": 3,
+      "workers": 1,
+      "wall_s": 12.594537375029176,
+      "solved": 65,
+      "cases": 65
+    },
+    {
+      "pair": 3,
+      "workers": 4,
+      "wall_s": 3.3854353749775328,
+      "solved": 65,
+      "cases": 65
+    }
+  ]
+}
