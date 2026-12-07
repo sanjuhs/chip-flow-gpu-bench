@@ -1,0 +1,923 @@
+{
+  "commit": "2204a1ffbf03214a7e4b9cfe255806ba014f1d5a",
+  "cases": [
+    {
+      "case": 1,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.07778341701487079,
+      "subprocess_s": {
+        "iverilog": 0.054318166978191584,
+        "vvp": 0.02016675000777468
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 2,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.04792691703187302,
+      "subprocess_s": {
+        "iverilog": 0.028419540962204337,
+        "vvp": 0.016608666977845132
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 3,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.04535320901777595,
+      "subprocess_s": {
+        "iverilog": 0.02778016694355756,
+        "vvp": 0.015205623989459127
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 4,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.04499433404998854,
+      "subprocess_s": {
+        "iverilog": 0.026966125995386392,
+        "vvp": 0.015244374924805015
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 5,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.2894285840447992,
+      "subprocess_s": {
+        "python3": 0.11318912514252588,
+        "iverilog": 0.10938128991983831,
+        "vvp": 0.055418789852410555
+      },
+      "calls": {
+        "python3": 8,
+        "iverilog": 8,
+        "vvp": 8
+      }
+    },
+    {
+      "case": 6,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.325822250044439,
+      "subprocess_s": {
+        "iverilog": 0.19922166602918878,
+        "vvp": 0.11844258196651936
+      },
+      "calls": {
+        "iverilog": 9,
+        "vvp": 9
+      }
+    },
+    {
+      "case": 7,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.2166964589850977,
+      "subprocess_s": {
+        "iverilog": 0.013245125010143965,
+        "vvp": 0.012227625004015863,
+        "yosys": 0.18669316702289507
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 8,
+      "split": "dev",
+      "solved": true,
+      "wall_s": 0.04088733304524794,
+      "subprocess_s": {
+        "iverilog": 0.027223332959692925,
+        "vvp": 0.012363626039586961
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 9,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.7065975830191746,
+      "subprocess_s": {
+        "iverilog": 0.42156862490810454,
+        "vvp": 0.26805495691951364
+      },
+      "calls": {
+        "iverilog": 18,
+        "vvp": 18
+      }
+    },
+    {
+      "case": 10,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.6943254999932833,
+      "subprocess_s": {
+        "iverilog": 0.415428455977235,
+        "vvp": 0.2633875840692781
+      },
+      "calls": {
+        "iverilog": 18,
+        "vvp": 18
+      }
+    },
+    {
+      "case": 11,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.6897687920136377,
+      "subprocess_s": {
+        "iverilog": 0.4124522519414313,
+        "vvp": 0.26203087205067277
+      },
+      "calls": {
+        "iverilog": 18,
+        "vvp": 18
+      }
+    },
+    {
+      "case": 12,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.6884721249807626,
+      "subprocess_s": {
+        "iverilog": 0.41211408394156024,
+        "vvp": 0.2611474570585415
+      },
+      "calls": {
+        "iverilog": 18,
+        "vvp": 18
+      }
+    },
+    {
+      "case": 13,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.7051884999964386,
+      "subprocess_s": {
+        "iverilog": 0.41490154183702543,
+        "vvp": 0.27413333201548085
+      },
+      "calls": {
+        "iverilog": 18,
+        "vvp": 18
+      }
+    },
+    {
+      "case": 14,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.04337312502320856,
+      "subprocess_s": {
+        "iverilog": 0.028276791039388627,
+        "vvp": 0.013452708022668958
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 15,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.04061162500875071,
+      "subprocess_s": {
+        "iverilog": 0.026332665991503745,
+        "vvp": 0.01267429196741432
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 16,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 7.162499241530895e-05,
+      "subprocess_s": {},
+      "calls": {}
+    },
+    {
+      "case": 17,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.04987462499411777,
+      "subprocess_s": {
+        "iverilog": 0.03249762498307973,
+        "vvp": 0.01546045794384554
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 18,
+      "split": "extreme",
+      "solved": true,
+      "wall_s": 0.04253262496786192,
+      "subprocess_s": {
+        "iverilog": 0.02787041594274342,
+        "vvp": 0.012885833042673767
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 19,
+      "split": "hard",
+      "solved": false,
+      "wall_s": 0.19517704198369756,
+      "subprocess_s": {
+        "iverilog": 0.013292625022586435,
+        "vvp": 0.050272207998204976,
+        "yosys": 0.11910041596274823
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 20,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.1921832500374876,
+      "subprocess_s": {
+        "iverilog": 0.014913042017724365,
+        "vvp": 0.043363124947063625,
+        "yosys": 0.12056354200467467
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 21,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.18426750000799075,
+      "subprocess_s": {
+        "iverilog": 0.01675979094579816,
+        "vvp": 0.034922499966342,
+        "yosys": 0.1202920830110088
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 22,
+      "split": "hard",
+      "solved": false,
+      "wall_s": 0.23717425001086667,
+      "subprocess_s": {
+        "iverilog": 0.01456029200926423,
+        "vvp": 0.05658649996621534,
+        "yosys": 0.1537847919971682
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 23,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.5886367090279236,
+      "subprocess_s": {
+        "iverilog": 0.3540821229107678,
+        "vvp": 0.21987208497012034
+      },
+      "calls": {
+        "iverilog": 15,
+        "vvp": 15
+      }
+    },
+    {
+      "case": 24,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.5801617089891806,
+      "subprocess_s": {
+        "iverilog": 0.3497498311335221,
+        "vvp": 0.2164334147819318
+      },
+      "calls": {
+        "iverilog": 15,
+        "vvp": 15
+      }
+    },
+    {
+      "case": 25,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.579128084005788,
+      "subprocess_s": {
+        "iverilog": 0.3462932498077862,
+        "vvp": 0.21893741708481684
+      },
+      "calls": {
+        "iverilog": 15,
+        "vvp": 15
+      }
+    },
+    {
+      "case": 26,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.5846777089755051,
+      "subprocess_s": {
+        "iverilog": 0.35173087485600263,
+        "vvp": 0.21910533489426598
+      },
+      "calls": {
+        "iverilog": 15,
+        "vvp": 15
+      }
+    },
+    {
+      "case": 27,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.04293054103618488,
+      "subprocess_s": {
+        "iverilog": 0.028026207990478724,
+        "vvp": 0.01297454204177484
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 28,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.04184204200282693,
+      "subprocess_s": {
+        "iverilog": 0.027554625063203275,
+        "vvp": 0.012644541973713785
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 29,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 7.675000233575702e-05,
+      "subprocess_s": {},
+      "calls": {}
+    },
+    {
+      "case": 30,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.07642608298920095,
+      "subprocess_s": {
+        "iverilog": 0.056864250043872744,
+        "vvp": 0.01768004201585427
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 31,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.05046808300539851,
+      "subprocess_s": {
+        "iverilog": 0.028357749979477376,
+        "vvp": 0.01842475001467392
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 32,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.05099499999778345,
+      "subprocess_s": {
+        "iverilog": 0.028206458024214953,
+        "vvp": 0.019143623998388648
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 33,
+      "split": "hard",
+      "solved": true,
+      "wall_s": 0.05185329198138788,
+      "subprocess_s": {
+        "iverilog": 0.02808520896360278,
+        "vvp": 0.01975691702682525
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 34,
+      "split": "public",
+      "solved": true,
+      "wall_s": 0.046850541955791414,
+      "subprocess_s": {
+        "iverilog": 0.028068708023056388,
+        "vvp": 0.01629745797254145
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 35,
+      "split": "public",
+      "solved": true,
+      "wall_s": 0.045847542001865804,
+      "subprocess_s": {
+        "iverilog": 0.02786675002425909,
+        "vvp": 0.015503707982134074
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 36,
+      "split": "public",
+      "solved": true,
+      "wall_s": 0.048489582957699895,
+      "subprocess_s": {
+        "iverilog": 0.028780290973372757,
+        "vvp": 0.016910792037378997
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 37,
+      "split": "public",
+      "solved": true,
+      "wall_s": 0.3310911249718629,
+      "subprocess_s": {
+        "python3": 0.1311159571632743,
+        "iverilog": 0.11215508211171255,
+        "vvp": 0.07298979186452925
+      },
+      "calls": {
+        "python3": 8,
+        "iverilog": 8,
+        "vvp": 8
+      }
+    },
+    {
+      "case": 38,
+      "split": "public",
+      "solved": true,
+      "wall_s": 0.21790387498913333,
+      "subprocess_s": {
+        "iverilog": 0.1325550849433057,
+        "vvp": 0.08048316813074052
+      },
+      "calls": {
+        "iverilog": 6,
+        "vvp": 6
+      }
+    },
+    {
+      "case": 39,
+      "split": "public",
+      "solved": true,
+      "wall_s": 0.2537580000353046,
+      "subprocess_s": {
+        "iverilog": 0.014209749992005527,
+        "vvp": 0.016009667015168816,
+        "yosys": 0.21887020801659673
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 40,
+      "split": "public",
+      "solved": true,
+      "wall_s": 0.04040645796339959,
+      "subprocess_s": {
+        "iverilog": 0.026659041934181005,
+        "vvp": 0.012292333005461842
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 41,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.04323891701642424,
+      "subprocess_s": {
+        "iverilog": 0.025924333021976054,
+        "vvp": 0.015015376033261418
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 42,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.08561266597826034,
+      "subprocess_s": {
+        "iverilog": 0.05748508300166577,
+        "vvp": 0.018071416998282075
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 43,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.047120583010837436,
+      "subprocess_s": {
+        "iverilog": 0.02798062498914078,
+        "vvp": 0.016420833009760827
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 44,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.049567292036954314,
+      "subprocess_s": {
+        "iverilog": 0.028881499951239675,
+        "vvp": 0.017504415998701006
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 45,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.04923637496540323,
+      "subprocess_s": {
+        "iverilog": 0.028184041962958872,
+        "vvp": 0.017946832987945527
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 46,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.05167833296582103,
+      "subprocess_s": {
+        "iverilog": 0.030685083009302616,
+        "vvp": 0.01788787398254499
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 47,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.05171029199846089,
+      "subprocess_s": {
+        "iverilog": 0.030266125046182424,
+        "vvp": 0.01829787401948124
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 48,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.050552833010442555,
+      "subprocess_s": {
+        "iverilog": 0.029546542034950107,
+        "vvp": 0.017970251035876572
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 49,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.049410375009756535,
+      "subprocess_s": {
+        "iverilog": 0.029087667004205287,
+        "vvp": 0.01730725000379607
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 50,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.0515038330340758,
+      "subprocess_s": {
+        "iverilog": 0.029881207970902324,
+        "vvp": 0.018515124975237995
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 51,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.33937783300643787,
+      "subprocess_s": {
+        "python3": 0.12921929103322327,
+        "iverilog": 0.12452004197984934,
+        "vvp": 0.06914358417270705
+      },
+      "calls": {
+        "python3": 8,
+        "iverilog": 8,
+        "vvp": 8
+      }
+    },
+    {
+      "case": 52,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.33975770900724456,
+      "subprocess_s": {
+        "python3": 0.12843916489509866,
+        "iverilog": 0.12533591798273847,
+        "vvp": 0.07065320789115503
+      },
+      "calls": {
+        "python3": 8,
+        "iverilog": 8,
+        "vvp": 8
+      }
+    },
+    {
+      "case": 53,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.33214045799104497,
+      "subprocess_s": {
+        "python3": 0.1277207080856897,
+        "iverilog": 0.12475420703412965,
+        "vvp": 0.06544479302829131
+      },
+      "calls": {
+        "python3": 8,
+        "iverilog": 8,
+        "vvp": 8
+      }
+    },
+    {
+      "case": 54,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.33212850004201755,
+      "subprocess_s": {
+        "python3": 0.12832608103053644,
+        "iverilog": 0.12343545811017975,
+        "vvp": 0.06575941800838336
+      },
+      "calls": {
+        "python3": 8,
+        "iverilog": 8,
+        "vvp": 8
+      }
+    },
+    {
+      "case": 55,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.34522962500341237,
+      "subprocess_s": {
+        "iverilog": 0.21066583291394636,
+        "vvp": 0.12496337393531576
+      },
+      "calls": {
+        "iverilog": 9,
+        "vvp": 9
+      }
+    },
+    {
+      "case": 56,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.4867669999948703,
+      "subprocess_s": {
+        "iverilog": 0.2947067510103807,
+        "vvp": 0.17879683576757088
+      },
+      "calls": {
+        "iverilog": 12,
+        "vvp": 12
+      }
+    },
+    {
+      "case": 57,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.4877095419797115,
+      "subprocess_s": {
+        "iverilog": 0.2943097091047093,
+        "vvp": 0.17953766701975837
+      },
+      "calls": {
+        "iverilog": 12,
+        "vvp": 12
+      }
+    },
+    {
+      "case": 58,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.18835725000826642,
+      "subprocess_s": {
+        "iverilog": 0.015052000002469867,
+        "vvp": 0.031643624999560416,
+        "yosys": 0.1292617919971235
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 59,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.24813291698228568,
+      "subprocess_s": {
+        "iverilog": 0.01590649998979643,
+        "vvp": 0.04868708300637081,
+        "yosys": 0.17132920800941065
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 60,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.19010116602294147,
+      "subprocess_s": {
+        "iverilog": 0.016246834013145417,
+        "vvp": 0.030258291983045638,
+        "yosys": 0.13101670797914267
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 61,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.2487328329589218,
+      "subprocess_s": {
+        "iverilog": 0.015569749986752868,
+        "vvp": 0.031216208008117974,
+        "yosys": 0.1900411249953322
+      },
+      "calls": {
+        "iverilog": 1,
+        "vvp": 1,
+        "yosys": 1
+      }
+    },
+    {
+      "case": 62,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.04691062500933185,
+      "subprocess_s": {
+        "iverilog": 0.030425708973780274,
+        "vvp": 0.014562709024176002
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    },
+    {
+      "case": 63,
+      "split": "test",
+      "solved": true,
+      "wall_s": 7.095799082890153e-05,
+      "subprocess_s": {},
+      "calls": {}
+    },
+    {
+      "case": 64,
+      "split": "test",
+      "solved": true,
+      "wall_s": 7.325003389269114e-05,
+      "subprocess_s": {},
+      "calls": {}
+    },
+    {
+      "case": 65,
+      "split": "test",
+      "solved": true,
+      "wall_s": 0.05263704195385799,
+      "subprocess_s": {
+        "iverilog": 0.03597349999472499,
+        "vvp": 0.014742208004463464
+      },
+      "calls": {
+        "iverilog": 2,
+        "vvp": 2
+      }
+    }
+  ]
+}

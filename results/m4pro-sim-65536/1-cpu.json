@@ -1,0 +1,15 @@
+{
+  "mode": "cpu",
+  "pair": 1,
+  "cycles": 65536,
+  "samples_sha256": "0d122a082c8adbfcd89eb54f75505b4c00d2e9e08ad7f8a3640f2c33fa3a33cc",
+  "machine": "arm64",
+  "os": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "stage_s": {
+    "iverilog_s": 0.015122707991395146,
+    "vvp_s": 0.14876362500945106,
+    "trace_check_s": 0.18285445804940537
+  },
+  "verification_wall_s": 0.3468071250244975,
+  "wall_s": 0.3896418330259621
+}

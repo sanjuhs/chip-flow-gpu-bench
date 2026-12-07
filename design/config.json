@@ -1,0 +1,9 @@
+{
+  "DESIGN_NAME": "rom",
+  "VERILOG_FILES": ["dir::rom.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 25,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [0, 0, 65, 65],
+  "RT_MAX_CORES": 4
+}

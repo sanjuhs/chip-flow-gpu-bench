@@ -1,0 +1,57 @@
+{
+  "address_bits": 12,
+  "width": 32,
+  "input_and_nodes": 45476,
+  "input_sha256": "98f43c57cc1e937090a47f173cecafac7cd1fbc0ae45e0755d4204a2a3da911b",
+  "yosys_prep_s": 105.1682943480555,
+  "samples": [
+    {
+      "pair": 1,
+      "mode": "cpu",
+      "wall_s": 4.509920637821779,
+      "cec_s": 6.129250070080161,
+      "output_and_nodes": 42740,
+      "equivalent": true
+    },
+    {
+      "pair": 1,
+      "mode": "gpu",
+      "wall_s": 4.9307387510780245,
+      "cec_s": 6.344013900030404,
+      "output_and_nodes": 42078,
+      "equivalent": true
+    },
+    {
+      "pair": 2,
+      "mode": "gpu",
+      "wall_s": 4.825459856074303,
+      "cec_s": 5.919571000849828,
+      "output_and_nodes": 42078,
+      "equivalent": true
+    },
+    {
+      "pair": 2,
+      "mode": "cpu",
+      "wall_s": 3.734253624919802,
+      "cec_s": 7.589184704935178,
+      "output_and_nodes": 42740,
+      "equivalent": true
+    },
+    {
+      "pair": 3,
+      "mode": "cpu",
+      "wall_s": 4.112571723060682,
+      "cec_s": 5.858441157033667,
+      "output_and_nodes": 42740,
+      "equivalent": true
+    },
+    {
+      "pair": 3,
+      "mode": "gpu",
+      "wall_s": 4.987077991012484,
+      "cec_s": 7.3525853380560875,
+      "output_and_nodes": 42078,
+      "equivalent": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+.work/
+design/runs/
+__pycache__/
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "mode": "gpu",
+  "pair": 2,
+  "cycles": 65536,
+  "samples_sha256": "0d122a082c8adbfcd89eb54f75505b4c00d2e9e08ad7f8a3640f2c33fa3a33cc",
+  "machine": "arm64",
+  "os": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "stage_s": {
+    "generate_vcd_s": 0.021987624990288168,
+    "yosys_abc_gpu_prep_s": 0.13320087495958433,
+    "jacquard_s": 7.110479291994125,
+    "trace_check_s": 0.13090637500863522
+  },
+  "verification_wall_s": 7.396627000009175,
+  "wall_s": 7.396643167012371,
+  "backend_log": [
+    "12:12:52 [INFO] Using Metal device: Apple M4 Pro"
+  ]
+}

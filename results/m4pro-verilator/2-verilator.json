@@ -1,0 +1,15 @@
+{
+  "mode": "verilator",
+  "pair": 2,
+  "cycles": 4096,
+  "samples_sha256": "d201d09c59d7e48381b632a48f2141c435c2e2c3ed980c53e6a7f57801dc90c9",
+  "machine": "arm64",
+  "os": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "stage_s": {
+    "verilator_build_s": 4.554609332990367,
+    "verilated_sim_s": 0.13840441696811467,
+    "trace_check_s": 0.016469999973196536
+  },
+  "verification_wall_s": 4.7095601669861935,
+  "wall_s": 4.709576749999542
+}

@@ -1,0 +1,2 @@
+ABC command line: "read in.aig; balance; rewrite; refactor; balance; rewrite; rewrite -z; balance; refactor -z; rewrite -z; balance; write out.aig".
+
