@@ -48,6 +48,7 @@ gcc -shared -fPIC -O2 -I/usr/local/cuda/include scripts/launch_count.c \
 export OR="$TOOLS/road/bazel-bin/openroad/openroad"
 python3 scripts/placement.py "$OR" "$TOOLS/road" "$TOOLS/launch_count.so" .work/my-aes
 python3 scripts/orfs_flow.py "$TOOLS" "$OR" .work/my-sky130
+python3 scripts/orfs_flow.py "$TOOLS" "$OR" .work/my-aes-flow --design aes --pairs 1
 ```
 
 The CULS test generates a combinational ROM read function, writes a binary AIG with Yosys, then runs stock ABC's resyn2 sequence or CULS's resyn2 implementation. Those implementations use different rewriting heuristics. Each sample includes process startup, reading the graph, optimization, and writing an output. A separate ABC combinational equivalence proof checks each optimized graph against the same input. The raw data includes proof time and output AND-node count. Neither quantity measures routed silicon area.
@@ -57,3 +58,5 @@ The larger placement fixture comes from OpenROAD's upstream Nangate45 AES regres
 ## Interpreting speedups
 
 Speedup is the median CPU elapsed time divided by the median GPU-path elapsed time. Values above one favor the GPU. Three alternating pairs provide a pilot estimate. Compare the raw range and paired differences before interpreting small changes. For a stage consuming fraction f of total CPU time, a stage speedup s implies a best-case whole-flow factor of 1/(1−f+f/s) if other work stays constant. A changed placement can change downstream routing time and quality, so the measured full-flow wall times are the primary comparison.
+
+Run `python3 scripts/summary.py` from the public checkout to recompute the published medians and ranges.

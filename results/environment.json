@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "mac": {
+    "soc": "Apple M4 Pro",
+    "os": "macOS 26.2 arm64",
+    "librelane": "3.0.11 (33ab64861c5570d65de69295da9a46f5bad32ee3)",
+    "openroad": "dcf36133a369abc8f3c5e5738cd4d82e4903c0e0",
+    "open_pdks": "8afc8346a57fe1ab7934ba5a6056ea8b43078e71",
+    "nix_yosys": "0.62 (7326bb7d6641500ecb285c291a54a662cb1e76cf)",
+    "nix_iverilog": "13.0 devel",
+    "verilator": "5.044",
+    "klayout": "0.30.7",
+    "jacquard": "0.3.0, Metal, 1 partition block",
+    "minirom_homebrew": {"iverilog": "13.0 stable", "yosys": "0.68+post c12172fbae8af5e20f6fb52e3d4e92d56ed587b6"}
+  },
+  "runpod": {
+    "gpu": "NVIDIA A40, 46068 MiB",
+    "cpu": "Intel Xeon Gold 6342 @ 2.80GHz",
+    "vcpu_allocation": 9,
+    "cgroup_cpu_quota_cores": 7.65,
+    "cgroup_ram_bytes": 49999998976,
+    "image": "nvidia/cuda:12.4.1-devel-ubuntu22.04",
+    "driver": "595.112.07",
+    "cuda_compiler_build": "cuda_12.4.r12.4/compiler.34097967_0",
+    "os": "Ubuntu 22.04.4 LTS",
+    "stock_abc": "1.01+20211229git48498af+dfsg-2",
+    "logic_sweep_yosys": "0.9-2",
+    "culs": "5d62b64563b29354151638b67e510eeaa9cf88ed + cstdio include",
+    "gpuls_sha256": "a23ac98ab15c24b98397cb5af65da53d36b3d6c561e192dcb81afe980563188a",
+    "openroad": "93e80ffb10e39dc3ab0a8aca889c84f5a0ba8e3b + LLVM 23 CUDA header guard update",
+    "openroad_entrypoint_sha256": "f7f66d83c22bd5425d9428f00cc96afef02ddc774debc688da1001363c60a96e",
+    "orfs": "5d5989f675a395269150ddaa589afc99b3d52696",
+    "orfs_yosys": "0.71+211 bc7e35f27",
+    "orfs_threads": 4
+  }
+}

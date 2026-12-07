@@ -1,0 +1,44 @@
+[
+  {
+    "pair": 1,
+    "mode": "cpu",
+    "placement_s": 33.054291,
+    "wall_s": 44.39420448499732,
+    "legal": true
+  },
+  {
+    "pair": 1,
+    "mode": "gpu",
+    "placement_s": 3.539951,
+    "wall_s": 14.834506323095411,
+    "legal": true
+  },
+  {
+    "pair": 2,
+    "mode": "gpu",
+    "placement_s": 3.942392,
+    "wall_s": 15.57217867509462,
+    "legal": true
+  },
+  {
+    "pair": 2,
+    "mode": "cpu",
+    "placement_s": 32.588484,
+    "wall_s": 44.46819601696916,
+    "legal": true
+  },
+  {
+    "pair": 3,
+    "mode": "cpu",
+    "placement_s": 31.311134,
+    "wall_s": 42.74229890992865,
+    "legal": true
+  },
+  {
+    "pair": 3,
+    "mode": "gpu",
+    "placement_s": 4.351418,
+    "wall_s": 15.966998492134735,
+    "legal": true
+  }
+]
