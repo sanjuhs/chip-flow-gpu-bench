@@ -30,6 +30,7 @@ To profile the original benchmark, run the following in the environment whose Yo
 
 ```sh
 python3 scripts/profile_minirom.py /path/to/mini-rom-bench .work/my-minirom.json
+python3 scripts/minirom_batch.py /path/to/mini-rom-bench .work/my-batch.json
 ```
 
 ## RunPod synthesis and physical implementation
@@ -51,12 +52,39 @@ python3 scripts/orfs_flow.py "$TOOLS" "$OR" .work/my-sky130
 python3 scripts/orfs_flow.py "$TOOLS" "$OR" .work/my-aes-flow --design aes --pairs 1
 ```
 
-The CULS test generates a combinational ROM read function, writes a binary AIG with Yosys, then runs stock ABC's resyn2 sequence or CULS's resyn2 implementation. Those implementations use different rewriting heuristics. Each sample includes process startup, reading the graph, optimization, and writing an output. A separate ABC combinational equivalence proof checks each optimized graph against the same input. The raw data includes proof time and output AND-node count. Neither quantity measures routed silicon area.
+The CULS test generates a combinational ROM read function, writes a binary AIG with Yosys, then runs stock ABC's resyn2 sequence or CULS's resyn2 implementation. Those implementations use different rewriting heuristics. Each sample includes process startup, reading the graph, optimization, and writing an output. A separate ABC combinational equivalence proof checks each optimized graph against the same input. The stock CPU comparison on Ubuntu 22.04 used Berkeley ABC package 1.01+20211229git48498af+dfsg-2. The raw data includes proof time and output AND-node count. Neither quantity measures routed silicon area.
 
-The larger placement fixture comes from OpenROAD's upstream Nangate45 AES regression. The harness runs an untimed CUPTI probe in both modes, then uses fresh OpenROAD processes for timed runs. It times global placement inside Tcl and independently measures wall time including input loading and legalization. Each run calls check_placement. The ROM physical-flow harness toggles ENABLE_GPU for every OpenROAD process in ORFS and runs Icarus verification and make all drc lvs in a new directory. Both arms keep the same Yosys, routing and verification tools. The two SKY130 flows use their own explicitly recorded timing and floorplan settings. Compare modes within a flow.
+The larger placement fixture comes from OpenROAD's upstream Nangate45 AES regression. The harness runs an untimed CUPTI probe in both modes, then uses fresh OpenROAD processes for timed runs. It times global placement inside Tcl and independently measures wall time including input loading and legalization. Each run calls check_placement. The ROM physical-flow harness toggles ENABLE_GPU for every OpenROAD process in ORFS and runs Icarus verification and make all drc lvs in a new directory. Both arms keep the same Yosys, routing and verification tools. The optional Nangate45 AES flow begins with an Icarus AES-128 known-answer check and ends with the platform KLayout DRC deck. That ORFS platform has no configured LVS deck. Its RTL synthesis produces a different netlist from the pre-floorplanned AES placement regression. The two SKY130 flows use their own explicitly recorded timing and floorplan settings. Compare modes within a flow.
 
 ## Interpreting speedups
 
 Speedup is the median CPU elapsed time divided by the median GPU-path elapsed time. Values above one favor the GPU. Three alternating pairs provide a pilot estimate. Compare the raw range and paired differences before interpreting small changes. For a stage consuming fraction f of total CPU time, a stage speedup s implies a best-case whole-flow factor of 1/(1−f+f/s) if other work stays constant. A changed placement can change downstream routing time and quality, so the measured full-flow wall times are the primary comparison.
 
 Run `python3 scripts/summary.py` from the public checkout to recompute the published medians and ranges.
+
+### Launch and cleanup
+
+[The pod request](runpod/request.json) uses one GPU, a 50 GB ephemeral disk and an SSH server in the NVIDIA development image. Register your SSH public key with RunPod first. Supply a RunPod API key only on your local machine. The REST v2 endpoint used for this experiment is `https://api.runpod.io/v2`. Get current stock and price before running the create command. The provider response gives the actual hourly price and the SSH endpoint after provisioning.
+
+```sh
+mkdir -p .work
+curl -fsS -H "Authorization: Bearer $RUNPOD_API_KEY" \
+  'https://api.runpod.io/v2/catalog/gpus?include=AVAILABILITY&product=POD' |
+  jq '.gpus[] | select(.id == "NVIDIA A40") | {id,price,availability}'
+curl -fsS -H "Authorization: Bearer $RUNPOD_API_KEY" -H 'Content-Type: application/json' \
+  -d @runpod/request.json https://api.runpod.io/v2/pods > .work/pod.json
+pod_id=$(jq -er .id .work/pod.json)
+curl -fsS -H "Authorization: Bearer $RUNPOD_API_KEY" \
+  "https://api.runpod.io/v2/pods/$pod_id" | jq '{status,cost,ssh}'
+```
+
+The create request starts billing. This pilot used an independent host-side one-hour termination timer for its exact pod ID, and deleted the pod as soon as the data were copied back. Set a deadline appropriate to the live quote and keep the host-side timer available if SSH fails. After collecting the results, delete only the pod created for the experiment and check its status.
+
+```sh
+curl -fsS -X DELETE -H "Authorization: Bearer $RUNPOD_API_KEY" \
+  "https://api.runpod.io/v2/pods/$pod_id"
+curl -sS -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $RUNPOD_API_KEY" \
+  "https://api.runpod.io/v2/pods/$pod_id"  # 404 after deletion
+```
+
+The API response file may contain connection details. Keep it in the ignored .work directory. Public cost records include only the resource type, rate, duration, cost basis and termination status.

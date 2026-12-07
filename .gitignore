@@ -2,3 +2,5 @@
 design/runs/
 __pycache__/
 .DS_Store
+# ORFS intermediates can include gigabytes of databases and generated files.
+results/*/work/

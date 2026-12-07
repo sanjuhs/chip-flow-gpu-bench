@@ -1,0 +1,11 @@
+{
+  "name": "chip-flow-gpu-bench",
+  "cloud": "SECURE",
+  "gpu": {"id": "NVIDIA A40", "count": 1, "minCudaVersion": "12.4"},
+  "image": "nvidia/cuda:12.4.1-devel-ubuntu22.04",
+  "disk": 50,
+  "ports": ["22/tcp"],
+  "startSsh": true,
+  "entrypoint": ["/bin/bash", "-c"],
+  "cmd": ["set -eu; test -n \"$PUBLIC_KEY\"; export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq openssh-server git ca-certificates; install -dm700 /root/.ssh; printf '%s\\n' \"$PUBLIC_KEY\" > /root/.ssh/authorized_keys; chmod 600 /root/.ssh/authorized_keys; install -d /run/sshd; exec /usr/sbin/sshd -D -e -o PasswordAuthentication=no -o PermitRootLogin=prohibit-password"]
+}
